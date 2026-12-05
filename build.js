@@ -79,8 +79,14 @@ function art(spec, opts = {}) {
 
   missing.push(spec.src);
   const name = spec.src.split('/').pop();
+  /* alt:"" means decorative — the surrounding link or caption already names
+     it, so the placeholder box is hidden from screen readers too. */
+  const label =
+    spec.alt === ''
+      ? ' aria-hidden="true"'
+      : ` role="img" aria-label="Placeholder for ${esc(spec.alt || name)}"`;
   return (
-    `<div class="${cls} ph" role="img" aria-label="Placeholder for ${esc(spec.alt || name)}"` +
+    `<div class="${cls} ph"${label}` +
     ` style="aspect-ratio:${w}/${h}${o.heightPx ? `;--art-h:${o.heightPx}px` : ''}">` +
     `<span class="ph-name">${esc(name)}</span>` +
     `<span class="ph-size">${w}&times;${h}</span>` +
@@ -179,11 +185,13 @@ function page(site, p, T) {
 function tile(site, prj, page) {
   const obj = site.objects[prj.object] || {};
   const h = obj.height || 150;
+  /* The tile art is decorative: the link's own text says "Tubi, 360
+     campaign", so repeating it in alt text would double-announce it. */
   const spec = prj.tile || {
     src: `assets/img/objects/${prj.object}.webp`,
     width: obj.width || 200,
     height: obj.height || 200,
-    alt: `[ALT] ${prj.brand} — ${obj.label || prj.object}`,
+    alt: '',
   };
   const flag = prj.wip ? `<span class="tile-flag">${esc(prj.wip)}</span>` : '';
   return `<li class="tile-cell">
@@ -326,8 +334,9 @@ function embedUrl(m) {
   return `https://www.youtube-nocookie.com/embed/${m.id}?${q}`;
 }
 
-function moduleHtml(m, prj, p) {
-  const headingId = `m-${Math.random().toString(36).slice(2, 8)}`;
+function moduleHtml(m, prj, p, i) {
+  /* deterministic: the same data must always build byte-identical HTML */
+  const headingId = `${prj.slug}-m${i + 1}`;
   const heading = m.heading
     ? `<h3 class="hd-module" id="${headingId}">${esc(m.heading)}</h3>`
     : '';
@@ -340,11 +349,13 @@ function moduleHtml(m, prj, p) {
 
   switch (m.type) {
     case 'video': {
+      const ar = String(m.aspect || '16:9').replace(':', '/');
       if (!m.id) {
+        /* no link yet: a slot in the shape the finished video will be */
         return wrap(
-          `<div class="video-slot ph ph--slot" role="img" aria-label="Video embed slot">
+          `<div class="video-slot ph ph--slot" role="img" aria-label="Video embed slot" style="aspect-ratio:${ar}">
     <span class="ph-name">${esc(m.label || 'Video embed')}</span>
-    <span class="ph-size">YouTube or Vimeo link needed</span>
+    <span class="ph-size">YouTube or Vimeo link needed &middot; ${esc(m.aspect || '16:9')}</span>
   </div>`,
           'video'
         );
@@ -359,7 +370,7 @@ function moduleHtml(m, prj, p) {
         `<a class="video" href="${esc(watchUrl(m))}"
      data-video data-provider="${esc(m.provider || 'youtube')}" data-id="${esc(m.id)}"
      data-embed="${esc(embedUrl(m))}"
-     style="aspect-ratio:${m.aspect ? esc(m.aspect).replace(':', '/') : '16/9'}">
+     style="aspect-ratio:${ar}">
     ${art(poster, { base: p.base, className: 'video-poster' })}
     <span class="video-play" aria-hidden="true"></span>
     <span class="video-cta">Play <span class="video-title">${esc(m.title || prj.brand)}</span></span>
@@ -492,7 +503,7 @@ function renderProject(site, projects, i, T) {
     )
     .join('\n    ');
 
-  const work = (prj.modules || []).map((m) => moduleHtml(m, prj, p)).join('\n\n');
+  const work = (prj.modules || []).map((m, i) => moduleHtml(m, prj, p, i)).join('\n\n');
 
   const deeper = (prj.deeper || []).length
     ? `<section class="deeper" aria-labelledby="deeper-h">
