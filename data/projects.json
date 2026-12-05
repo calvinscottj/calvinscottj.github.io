@@ -1,0 +1,403 @@
+{
+  "_readme": "This is the only file Calvin edits. site = settings, projects = pages, upcoming = not built yet. Any image path that does not exist on disk renders as a labelled grey placeholder box. Any contact value in [square brackets] renders as an unlinked slot. Run: node build.js",
+
+  "site": {
+    "siteUrl": "https://calvinscottj.github.io/",
+    "name": "Calvin Scott",
+    "role": "Art Director",
+    "studio": "BYU AdLab",
+    "tagline": "[FILLER: one line about the kind of work you want to be hired for.]",
+    "homeTitle": "Calvin Scott — Art Director",
+    "description": "[FILLER: 150-character site description used in search results and link previews.]",
+    "shareImage": "assets/img/share/og-home.png",
+    "shareImageAlt": "[ALT] Calvin Scott portfolio share image",
+    "themeColor": "#f4f1ea",
+    "year": 2026,
+
+    "contact": {
+      "email": "[EMAIL — tell Claude]",
+      "phone": "[PHONE — tell Claude]",
+      "phoneHref": "",
+      "resumeUrl": "",
+      "resumeLabel": "Resume",
+      "links": []
+    },
+
+    "nav": [
+      { "label": "Work", "href": "/" },
+      { "label": "About", "href": "/about/" },
+      { "label": "Play", "href": "/play/" }
+    ],
+
+    "logoSlot": {
+      "image": {
+        "src": "assets/img/character/logo.webp",
+        "width": 160,
+        "height": 44,
+        "alt": "[ALT] Calvin Scott logo"
+      }
+    },
+
+    "objects": {
+      "toy-figure":    { "label": "toy figure",       "height": 260, "width": 120 },
+      "psp-umd":       { "label": "PSP UMD disc",     "height": 166, "width": 166 },
+      "gbc-cartridge": { "label": "Game Boy Color cartridge", "height": 151, "width": 138 },
+      "tape-recorder": { "label": "tape recorder",    "height": 151, "width": 200 },
+      "camera":        { "label": "camera",           "height": 143, "width": 205 },
+      "tamagotchi":    { "label": "Tamagotchi",       "height": 143, "width": 108 }
+    },
+
+    "home": {
+      "tilesPerStack": 3,
+      "shelfRows": true,
+      "characterSlot": {
+        "position": "right",
+        "image": {
+          "src": "assets/img/character/calvino.webp",
+          "width": 420,
+          "height": 620,
+          "alt": "[ALT] Calvino, pixel-art character"
+        }
+      },
+      "wordmarkSlot": {
+        "src": "assets/img/character/wordmark.webp",
+        "width": 520,
+        "height": 140,
+        "alt": "[ALT] Calvin Scott wordmark"
+      },
+      "loopStrip": {
+        "enabled": true,
+        "heading": "Odds and ends",
+        "items": [
+          { "src": "assets/img/loops/loop-1.webp", "width": 320, "height": 180, "alt": "[ALT] loop 1" },
+          { "src": "assets/img/loops/loop-2.webp", "width": 320, "height": 180, "alt": "[ALT] loop 2" },
+          { "src": "assets/img/loops/loop-3.webp", "width": 320, "height": 180, "alt": "[ALT] loop 3" },
+          { "src": "assets/img/loops/loop-4.webp", "width": 320, "height": 180, "alt": "[ALT] loop 4" }
+        ]
+      }
+    },
+
+    "about": {
+      "heading": "About",
+      "lede": "[FILLER: one sentence on who you are and what you make.]",
+      "paragraphs": [
+        "[FILLER: paragraph one — how you got to art direction, in your own voice.]",
+        "[FILLER: paragraph two — how you work, what you are good at, what you are chasing.]",
+        "[FILLER: paragraph three — the human line. Keep it short.]"
+      ],
+      "portrait": {
+        "src": "assets/img/about/portrait.webp",
+        "width": 640,
+        "height": 800,
+        "alt": "[ALT] portrait of Calvin Scott"
+      },
+      "lists": [
+        { "heading": "Tools", "items": ["[FILLER: tool]", "[FILLER: tool]", "[FILLER: tool]"] },
+        { "heading": "Recognition", "items": ["[FILLER: award or show]", "[FILLER: award or show]"] }
+      ]
+    },
+
+    "play": {
+      "heading": "Play",
+      "lede": "[FILLER: one line — side projects, drawings, things made for no client.]",
+      "items": [
+        { "src": "assets/img/play/play-1.webp", "width": 800, "height": 800, "alt": "[ALT] play piece 1", "caption": "[FILLER: caption]" },
+        { "src": "assets/img/play/play-2.webp", "width": 800, "height": 800, "alt": "[ALT] play piece 2", "caption": "[FILLER: caption]" },
+        { "src": "assets/img/play/play-3.webp", "width": 800, "height": 800, "alt": "[ALT] play piece 3", "caption": "[FILLER: caption]" }
+      ]
+    }
+  },
+
+  "projects": [
+    {
+      "slug": "tubi",
+      "brand": "Tubi",
+      "format": "360 campaign",
+      "line": "There is No Question",
+      "object": "psp-umd",
+      "description": "[FILLER: one or two sentences — the premise of the campaign, plainly.]",
+      "shareImage": "assets/img/tubi/og-tubi.png",
+      "credits": [
+        { "role": "Art Director", "names": ["Calvin Scott"] },
+        { "role": "Copywriter", "names": ["[FILLER: name]"] },
+        { "role": "Collaborators", "names": ["[FILLER: name]", "[FILLER: name]"] }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "TV spot",
+          "provider": "youtube",
+          "id": "",
+          "label": "Tubi TV spot",
+          "title": "There is No Question",
+          "aspect": "16:9",
+          "poster": { "src": "assets/img/tubi/spot-poster.webp", "width": 1600, "height": 900, "alt": "[ALT] Tubi TV spot still" }
+        },
+        {
+          "type": "carousel",
+          "heading": "Social",
+          "key": "social",
+          "note": "[FILLER: one line on the social cut-downs.]",
+          "items": [
+            { "src": "assets/img/tubi/social-1.webp", "width": 1080, "height": 1350, "alt": "[ALT] Tubi social 1", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/tubi/social-2.webp", "width": 1080, "height": 1350, "alt": "[ALT] Tubi social 2", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/tubi/social-3.webp", "width": 1080, "height": 1350, "alt": "[ALT] Tubi social 3", "caption": "[FILLER: caption]" }
+          ]
+        },
+        {
+          "type": "stills",
+          "heading": "Print",
+          "layout": "grid",
+          "items": [
+            { "src": "assets/img/tubi/print-1.webp", "width": 1200, "height": 1600, "alt": "[ALT] Tubi print 1", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/tubi/print-2.webp", "width": 1200, "height": 1600, "alt": "[ALT] Tubi print 2", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/tubi/print-3.webp", "width": 1200, "height": 1600, "alt": "[ALT] Tubi print 3", "caption": "[FILLER: caption]" }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]",
+        "[FILLER: how it ran across the three formats.]"
+      ],
+      "deck": null,
+      "bts": [
+        { "src": "assets/img/tubi/bts-1.webp", "width": 1200, "height": 800, "alt": "[ALT] Tubi behind the scenes 1", "caption": "[FILLER: caption]" },
+        { "src": "assets/img/tubi/bts-2.webp", "width": 1200, "height": 800, "alt": "[ALT] Tubi behind the scenes 2", "caption": "[FILLER: caption]" }
+      ]
+    },
+
+    {
+      "slug": "atlantic",
+      "brand": "The Atlantic",
+      "format": "TV commercial",
+      "line": "The Room",
+      "object": "tape-recorder",
+      "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
+      "shareImage": "assets/img/atlantic/og-atlantic.png",
+      "credits": [
+        { "role": "Art Director", "names": ["Calvin Scott"] },
+        { "role": "Copywriter", "names": ["[FILLER: name]"] },
+        { "role": "Collaborators", "names": ["[FILLER: name]"] }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "TV spot",
+          "provider": "youtube",
+          "id": "",
+          "label": "The Atlantic TV spot",
+          "title": "The Room",
+          "aspect": "16:9",
+          "poster": { "src": "assets/img/atlantic/spot-poster.webp", "width": 1600, "height": 900, "alt": "[ALT] The Atlantic spot still" }
+        },
+        {
+          "type": "stills",
+          "heading": "Frames",
+          "layout": "full-bleed",
+          "items": [
+            { "src": "assets/img/atlantic/frame-1.webp", "width": 1920, "height": 1080, "alt": "[ALT] The Atlantic frame 1" },
+            { "src": "assets/img/atlantic/frame-2.webp", "width": 1920, "height": 1080, "alt": "[ALT] The Atlantic frame 2" }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]"
+      ],
+      "deck": null,
+      "bts": [
+        { "src": "assets/img/atlantic/bts-1.webp", "width": 1200, "height": 800, "alt": "[ALT] The Atlantic behind the scenes 1", "caption": "[FILLER: caption]" }
+      ]
+    },
+
+    {
+      "slug": "mcdonalds",
+      "brand": "McDonald's",
+      "format": "Print",
+      "line": "Share Lovin' Everywhere",
+      "object": "toy-figure",
+      "description": "[FILLER: one or two sentences — the premise of the print campaign, plainly.]",
+      "shareImage": "assets/img/mcdonalds/og-mcdonalds.png",
+      "credits": [
+        { "role": "Art Director", "names": ["Calvin Scott"] },
+        { "role": "Copywriter", "names": ["[FILLER: name]"] },
+        { "role": "Collaborators", "names": ["[FILLER: name]"] }
+      ],
+      "modules": [
+        {
+          "type": "stills",
+          "heading": "Three prints",
+          "layout": "full-bleed",
+          "items": [
+            { "src": "assets/img/mcdonalds/print-1.webp", "width": 1600, "height": 2000, "alt": "[ALT] McDonald's print 1", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/mcdonalds/print-2.webp", "width": 1600, "height": 2000, "alt": "[ALT] McDonald's print 2", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/mcdonalds/print-3.webp", "width": 1600, "height": 2000, "alt": "[ALT] McDonald's print 3", "caption": "[FILLER: caption]" }
+          ]
+        },
+        {
+          "type": "mockup",
+          "heading": "In place",
+          "items": [
+            { "src": "assets/img/mcdonalds/mockup-1.webp", "width": 1600, "height": 1067, "alt": "[ALT] McDonald's print in situ", "caption": "[FILLER: caption]" }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]"
+      ],
+      "deck": null,
+      "bts": []
+    },
+
+    {
+      "slug": "catgpt",
+      "brand": "CatGPT",
+      "format": "Experiential",
+      "line": "Intentional Learning Brought it Back",
+      "object": "tamagotchi",
+      "description": "[FILLER: one or two sentences — what the experience was and who met it.]",
+      "shareImage": "assets/img/catgpt/og-catgpt.png",
+      "credits": [
+        { "role": "Art Director", "names": ["Calvin Scott"] },
+        { "role": "Copywriter", "names": ["[FILLER: name]"] },
+        { "role": "Collaborators", "names": ["[FILLER: name]"] }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "Case study",
+          "provider": "youtube",
+          "id": "",
+          "label": "CatGPT case study",
+          "title": "Intentional Learning Brought it Back",
+          "aspect": "16:9",
+          "poster": { "src": "assets/img/catgpt/case-poster.webp", "width": 1600, "height": 900, "alt": "[ALT] CatGPT case study still" }
+        },
+        {
+          "type": "mockup",
+          "heading": "The object",
+          "items": [
+            { "src": "assets/img/catgpt/mockup-1.webp", "width": 1400, "height": 1400, "alt": "[ALT] CatGPT device mockup", "caption": "[FILLER: caption]" },
+            { "src": "assets/img/catgpt/mockup-2.webp", "width": 1400, "height": 1400, "alt": "[ALT] CatGPT device mockup 2", "caption": "[FILLER: caption]" }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]"
+      ],
+      "deck": null,
+      "bts": []
+    },
+
+    {
+      "slug": "ubereats",
+      "brand": "UberEats",
+      "format": "TV commercial",
+      "line": "Bring Food Home",
+      "object": "camera",
+      "wip": "Animatic, work in progress",
+      "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
+      "shareImage": "assets/img/ubereats/og-ubereats.png",
+      "credits": [
+        { "role": "Art Director", "names": ["Calvin Scott"] },
+        { "role": "Copywriter", "names": ["[FILLER: name]"] },
+        { "role": "Collaborators", "names": ["[FILLER: name]"] }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "Animatic",
+          "note": "Work in progress — the finished spot will replace this.",
+          "provider": "youtube",
+          "id": "",
+          "label": "UberEats animatic",
+          "title": "Bring Food Home (animatic)",
+          "aspect": "16:9",
+          "poster": { "src": "assets/img/ubereats/animatic-poster.webp", "width": 1600, "height": 900, "alt": "[ALT] UberEats animatic still" }
+        },
+        {
+          "type": "process",
+          "heading": "Boards",
+          "summary": "Storyboard frames",
+          "body": "[FILLER: one line on the boards.]",
+          "items": [
+            { "src": "assets/img/ubereats/board-1.webp", "width": 1200, "height": 675, "alt": "[ALT] UberEats board 1" },
+            { "src": "assets/img/ubereats/board-2.webp", "width": 1200, "height": 675, "alt": "[ALT] UberEats board 2" }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: where the animatic is headed.]"
+      ],
+      "deck": null,
+      "bts": []
+    },
+
+    {
+      "slug": "brick",
+      "brand": "Brick",
+      "format": "Social ads",
+      "line": "Back to Living",
+      "object": "gbc-cartridge",
+      "description": "[FILLER: one or two sentences — the premise of the social campaign, plainly.]",
+      "shareImage": "assets/img/brick/og-brick.png",
+      "credits": [
+        { "role": "Art Director", "names": ["Calvin Scott"] },
+        { "role": "Copywriter", "names": ["[FILLER: name]"] },
+        { "role": "Collaborators", "names": ["[FILLER: name]"] }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "Social 1",
+          "provider": "youtube",
+          "id": "",
+          "label": "Brick social 1",
+          "title": "Back to Living 1",
+          "aspect": "9:16",
+          "poster": { "src": "assets/img/brick/social-1-poster.webp", "width": 1080, "height": 1920, "alt": "[ALT] Brick social 1 still" }
+        },
+        {
+          "type": "video",
+          "heading": "Social 2",
+          "provider": "youtube",
+          "id": "",
+          "label": "Brick social 2",
+          "title": "Back to Living 2",
+          "aspect": "9:16",
+          "poster": { "src": "assets/img/brick/social-2-poster.webp", "width": 1080, "height": 1920, "alt": "[ALT] Brick social 2 still" }
+        },
+        {
+          "type": "video",
+          "heading": "Social 3",
+          "provider": "youtube",
+          "id": "",
+          "label": "Brick social 3",
+          "title": "Back to Living 3",
+          "aspect": "9:16",
+          "poster": { "src": "assets/img/brick/social-3-poster.webp", "width": 1080, "height": 1920, "alt": "[ALT] Brick social 3 still" }
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]"
+      ],
+      "deck": null,
+      "bts": []
+    }
+  ],
+
+  "upcoming": [
+    { "slug": "vicks", "brand": "Vicks VapoRub", "format": "Print", "note": "3 prints" },
+    { "slug": "bar-s", "brand": "Bar-S", "format": "Experiential", "note": "" },
+    { "slug": "nordvpn", "brand": "NordVPN", "format": "Social ads", "note": "carousel social ads" },
+    { "slug": "sound-isolation", "brand": "[FILLER: brand]", "format": "Print", "note": "sound isolation medium ad" },
+    { "slug": "ai-agent", "brand": "[FILLER: brand]", "format": "Digital", "note": "AI agent as an ad" },
+    { "slug": "st-judes", "brand": "St. Jude's", "format": "TV commercial", "note": "" },
+    { "slug": "workday", "brand": "Workday", "format": "Social ads", "note": "" }
+  ]
+}
