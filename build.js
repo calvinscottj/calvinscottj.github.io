@@ -53,6 +53,11 @@ const indent = (html, pad) =>
 /* ------------------------------------------------------- image / assets */
 
 let missing = [];
+/* which page is being rendered, so the art checklist can say where each
+   missing file shows up */
+let where = '';
+/* video modules with no YouTube/Vimeo id yet */
+let pendingVideos = [];
 
 /*
  * Renders an <img> when the file exists on disk, and a flat grey labelled
@@ -77,7 +82,7 @@ function art(spec, opts = {}) {
     );
   }
 
-  missing.push(spec.src);
+  missing.push({ src: spec.src, width: w, height: h, where, alt: spec.alt });
   const name = spec.src.split('/').pop();
   /* alt:"" means decorative — the surrounding link or caption already names
      it, so the placeholder box is hidden from screen readers too. */
@@ -240,6 +245,7 @@ function loopStrip(site, page) {
 }
 
 function renderHome(site, projects, T) {
+  where = 'Home page  /';
   const p = {
     title: site.homeTitle,
     description: site.description,
@@ -334,6 +340,37 @@ function embedUrl(m) {
   return `https://www.youtube-nocookie.com/embed/${m.id}?${q}`;
 }
 
+/* Poster-first embed for one video. Nothing loads from YouTube or Vimeo
+   until it is clicked; with JavaScript off the poster is a plain link. */
+function videoEmbed(m, prj, p) {
+  const ar = String(m.aspect || '16:9').replace(':', '/');
+
+  if (!m.id) {
+    pendingVideos.push({ label: m.label || m.title || prj.brand, aspect: m.aspect || '16:9', where });
+    /* no link yet: a slot in the shape the finished video will be */
+    return `<div class="video-slot ph ph--slot" role="img" aria-label="Video embed slot" style="aspect-ratio:${ar}">
+    <span class="ph-name">${esc(m.label || 'Video embed')}</span>
+    <span class="ph-size">YouTube or Vimeo link needed &middot; ${esc(m.aspect || '16:9')}</span>
+  </div>`;
+  }
+
+  const poster = m.poster || {
+    src: `assets/img/${prj.slug}/poster-${m.id}.webp`,
+    width: 1600,
+    height: 900,
+    alt: `[ALT] ${prj.brand} video poster`,
+  };
+
+  return `<a class="video" href="${esc(watchUrl(m))}"
+     data-video data-provider="${esc(m.provider || 'youtube')}" data-id="${esc(m.id)}"
+     data-embed="${esc(embedUrl(m))}"
+     style="aspect-ratio:${ar}">
+    ${art(poster, { base: p.base, className: 'video-poster' })}
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-cta">Play <span class="video-title">${esc(m.title || prj.brand)}</span></span>
+  </a>`;
+}
+
 function moduleHtml(m, prj, p, i) {
   /* deterministic: the same data must always build byte-identical HTML */
   const headingId = `${prj.slug}-m${i + 1}`;
@@ -348,34 +385,30 @@ function moduleHtml(m, prj, p, i) {
 </section>`;
 
   switch (m.type) {
-    case 'video': {
-      const ar = String(m.aspect || '16:9').replace(':', '/');
-      if (!m.id) {
-        /* no link yet: a slot in the shape the finished video will be */
-        return wrap(
-          `<div class="video-slot ph ph--slot" role="img" aria-label="Video embed slot" style="aspect-ratio:${ar}">
-    <span class="ph-name">${esc(m.label || 'Video embed')}</span>
-    <span class="ph-size">YouTube or Vimeo link needed &middot; ${esc(m.aspect || '16:9')}</span>
-  </div>`,
-          'video'
-        );
-      }
-      const poster = m.poster || {
-        src: `assets/img/${prj.slug}/poster-${m.id}.webp`,
-        width: 1600,
-        height: 900,
-        alt: `[ALT] ${prj.brand} video poster`,
-      };
+    case 'video':
+      return wrap(videoEmbed(m, prj, p), 'video');
+
+    /*
+     * A row of videos that belong together — three vertical social cuts,
+     * say — so they read as one group instead of three long sections.
+     */
+    case 'video-group': {
+      const cells = (m.items || [])
+        .map(
+          (v) => `<li class="video-cell">
+      <figure>
+        ${videoEmbed({ aspect: m.aspect, provider: m.provider, ...v }, prj, p)}
+        ${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}
+      </figure>
+    </li>`
+        )
+        .join('\n    ');
+      const vertical = String(m.aspect || '').startsWith('9');
       return wrap(
-        `<a class="video" href="${esc(watchUrl(m))}"
-     data-video data-provider="${esc(m.provider || 'youtube')}" data-id="${esc(m.id)}"
-     data-embed="${esc(embedUrl(m))}"
-     style="aspect-ratio:${ar}">
-    ${art(poster, { base: p.base, className: 'video-poster' })}
-    <span class="video-play" aria-hidden="true"></span>
-    <span class="video-cta">Play <span class="video-title">${esc(m.title || prj.brand)}</span></span>
-  </a>`,
-        'video'
+        `<ul class="video-row${vertical ? ' video-row--vertical' : ''}">
+    ${cells}
+  </ul>`,
+        'video-group'
       );
     }
 
@@ -482,6 +515,7 @@ function moduleHtml(m, prj, p, i) {
 
 function renderProject(site, projects, i, T) {
   const prj = projects[i];
+  where = `${prj.brand}  /work/${prj.slug}/`;
   const p = {
     title: `${prj.brand} — ${prj.line} | ${site.name}, ${site.role}`,
     description: prj.description,
@@ -614,6 +648,7 @@ function renderSimple(site, cfg, T) {
 }
 
 function renderAbout(site, T) {
+  where = 'About page  /about/';
   const a = site.about || {};
   return renderSimple(
     site,
@@ -657,6 +692,7 @@ function renderAbout(site, T) {
 }
 
 function renderPlay(site, T) {
+  where = 'Play page  /play/';
   const pl = site.play || {};
   return renderSimple(
     site,
@@ -752,12 +788,55 @@ function main() {
   if (!existsSync(ROOT + '.nojekyll')) writeFileSync(ROOT + '.nojekyll', '');
 
   console.log(`built ${written.length} pages:`);
-  written.forEach((w) => console.log('  ' + w));
+  written.slice(0, -0 || undefined).forEach((w) => console.log('  ' + w));
 
-  const uniq = [...new Set(missing)].sort();
+  /* ART-TODO.md: one checklist of every grey box still on the site */
+  const seen = new Set();
+  const uniq = missing.filter((m) => !seen.has(m.src) && seen.add(m.src));
+
+  const groups = new Map();
+  for (const m of uniq) {
+    if (!groups.has(m.where)) groups.set(m.where, []);
+    groups.get(m.where).push(m);
+  }
+
+  let md = `# Art still to drop in\n\n`;
+  md += `${uniq.length} grey box${uniq.length === 1 ? '' : 'es'} left on the site.\n\n`;
+  md += `Save your file at the exact path shown, then run \`node build.js\`.\n`;
+  md += `The box becomes your image. Nothing else to change.\n\n`;
+  md += `This file is rewritten every build, so it is always current.\n`;
+  for (const [place, items] of groups) {
+    md += `\n## ${place}\n\n`;
+    for (const m of items) {
+      md += `- [ ] \`${m.src}\` &mdash; ${m.width}&times;${m.height}\n`;
+    }
+  }
+  if (pendingVideos.length) {
+    const vg = new Map();
+    for (const v of pendingVideos) {
+      if (!vg.has(v.where)) vg.set(v.where, []);
+      vg.get(v.where).push(v);
+    }
+    md += `\n---\n\n# Video links still to add\n\n`;
+    md += `${pendingVideos.length} video slot${pendingVideos.length === 1 ? '' : 's'} are waiting for a `;
+    md += `YouTube or Vimeo link, not for art.\n\n`;
+    md += `In \`data/projects.json\`, set that video's \`"id"\` — the part of a\n`;
+    md += `YouTube link after \`v=\`, or the number on a Vimeo link — and set\n`;
+    md += `\`"provider"\` to \`"youtube"\` or \`"vimeo"\`.\n`;
+    for (const [place, items] of vg) {
+      md += `\n## ${place}\n\n`;
+      for (const v of items) md += `- [ ] ${v.label} &mdash; ${v.aspect}\n`;
+    }
+  }
+
+  written.push(write('ART-TODO.md', md));
+
   if (uniq.length) {
-    console.log(`\n${uniq.length} placeholder box${uniq.length === 1 ? '' : 'es'} (art not on disk yet):`);
-    uniq.forEach((m) => console.log('  ' + m));
+    console.log(`\n${uniq.length} placeholder box${uniq.length === 1 ? '' : 'es'} left — see ART-TODO.md`);
+    for (const [place, items] of groups) {
+      console.log(`\n  ${place}`);
+      items.forEach((m) => console.log(`    ${m.src}  (${m.width}x${m.height})`));
+    }
   }
 }
 

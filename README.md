@@ -42,6 +42,12 @@ Open http://localhost:4321/. Edit, re-run `node build.js`, refresh.
 
 ## Grey boxes
 
+**Open [`ART-TODO.md`](ART-TODO.md) — that's the checklist.** It lists every
+grey box left on the site, grouped by the page it appears on, with the exact
+path and size for each, plus the video slots still waiting on a YouTube or
+Vimeo link. `node build.js` rewrites it every time it runs, so it is never
+out of date and the list shrinks as you work.
+
 Every grey dashed box on the site is a **placeholder for art that isn't on
 disk yet**. It shows the filename it's waiting for and the size it expects.
 
@@ -62,8 +68,7 @@ anything on the first screen under 300 KB. If a size in the JSON doesn't
 match your real file, update `width` and `height` so the page doesn't jump
 while it loads.
 
-`build.js` prints a list of every placeholder still waiting every time you
-run it.
+`build.js` also prints that list in the terminal every time you run it.
 
 ---
 
@@ -168,6 +173,7 @@ data/projects.json    everything you edit
 templates/            the page shell, head tags, header, footer
 assets/css/site.css   one stylesheet
 assets/js/main.mjs    video embeds, carousel, loops — enhancement only
+ART-TODO.md           the checklist of grey boxes, rewritten each build
 index.html  work/  about/  play/  404.html   generated, don't hand-edit
 .nojekyll             tells GitHub to serve the files as they are
 ```
