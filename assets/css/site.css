@@ -368,7 +368,17 @@ main { display: block; }
 }
 .ph-name { font-size: 0.72rem; font-weight: 700; word-break: break-all; line-height: 1.2; }
 .ph-size { font-size: 0.66rem; opacity: 0.8; }
-.ph--slot { aspect-ratio: 16/9; width: 100%; }
+.ph--slot { aspect-ratio: 16/9; width: 100%; max-width: 1100px; }
+
+/* a bracketed contact slot never looks like a live link */
+.contact-link.ph-text, .foot-link.ph-text {
+  border-bottom: 2px dashed var(--ph-line);
+  min-height: auto;
+}
+.contact-link.ph-text:hover, .foot-link.ph-text:hover {
+  background: none;
+  color: var(--ph-text);
+}
 
 /* ------------------------------------------------------- project page */
 
