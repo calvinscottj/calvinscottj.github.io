@@ -43,35 +43,23 @@
       }
     },
     "objects": {
-      "toy-figure": {
-        "label": "toy figure",
-        "height": 260,
-        "width": 120
-      },
-      "psp-umd": {
+      "umd": {
         "label": "PSP UMD disc",
-        "height": 166,
-        "width": 166
+        "realHeightMm": 64,
+        "height": 258,
+        "width": 256
       },
-      "gbc-cartridge": {
-        "label": "Game Boy Color cartridge",
-        "height": 151,
-        "width": 138
+      "gb": {
+        "label": "Game Boy cartridge",
+        "realHeightMm": 65,
+        "height": 260,
+        "width": 230
       },
-      "tape-recorder": {
-        "label": "tape recorder",
-        "height": 151,
-        "width": 200
-      },
-      "camera": {
-        "label": "camera",
-        "height": 143,
-        "width": 205
-      },
-      "tamagotchi": {
-        "label": "Tamagotchi",
-        "height": 143,
-        "width": 108
+      "gba": {
+        "label": "Game Boy Advance cartridge",
+        "realHeightMm": 35,
+        "height": 137,
+        "width": 240
       }
     },
     "home": {
@@ -181,7 +169,8 @@
           "caption": "[FILLER: caption]"
         }
       ]
-    }
+    },
+    "_objectsNote": "One shared scale: 4 px per mm of the real object, so the three formats stay true to each other. Nudge all three heights by the same ratio to resize the whole shelf."
   },
   "projects": [
     {
@@ -189,7 +178,7 @@
       "brand": "Tubi",
       "format": "360 campaign",
       "line": "There is No Question",
-      "object": "psp-umd",
+      "object": "umd",
       "description": "[FILLER: one or two sentences — the premise of the campaign, plainly.]",
       "shareImage": "assets/img/tubi/og-tubi.png",
       "credits": [
@@ -331,7 +320,7 @@
       "brand": "The Atlantic",
       "format": "TV commercial",
       "line": "The Room",
-      "object": "tape-recorder",
+      "object": "umd",
       "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
       "shareImage": "assets/img/atlantic/og-atlantic.png",
       "credits": [
@@ -410,7 +399,7 @@
       "brand": "McDonald's",
       "format": "Print",
       "line": "Share Lovin' Everywhere",
-      "object": "toy-figure",
+      "object": "gb",
       "description": "[FILLER: one or two sentences — the premise of the print campaign, plainly.]",
       "shareImage": "assets/img/mcdonalds/og-mcdonalds.png",
       "credits": [
@@ -488,7 +477,7 @@
       "brand": "CatGPT",
       "format": "Experiential",
       "line": "Intentional Learning Brought it Back",
-      "object": "tamagotchi",
+      "object": "gb",
       "description": "[FILLER: one or two sentences — what the experience was and who met it.]",
       "shareImage": "assets/img/catgpt/og-catgpt.png",
       "credits": [
@@ -560,7 +549,7 @@
       "brand": "UberEats",
       "format": "TV commercial",
       "line": "Bring Food Home",
-      "object": "camera",
+      "object": "gba",
       "wip": "Animatic, work in progress",
       "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
       "shareImage": "assets/img/ubereats/og-ubereats.png",
@@ -634,7 +623,7 @@
       "brand": "Brick",
       "format": "Social ads",
       "line": "Back to Living",
-      "object": "gbc-cartridge",
+      "object": "gba",
       "description": "[FILLER: one or two sentences — the premise of the social campaign, plainly.]",
       "shareImage": "assets/img/brick/og-brick.png",
       "credits": [

@@ -187,13 +187,26 @@ function page(site, p, T) {
 
 /* ------------------------------------------------------------------ home */
 
+/*
+ * One object image per project, named after its slug. Whichever format is
+ * on disk wins, best first — so dropping in a .webp later takes over from
+ * the .png with no edit to the data file.
+ */
+function tileSrc(slug) {
+  for (const ext of ['avif', 'webp', 'png']) {
+    const candidate = `assets/img/objects/${slug}.${ext}`;
+    if (exists(candidate)) return candidate;
+  }
+  return `assets/img/objects/${slug}.webp`;
+}
+
 function tile(site, prj, page) {
   const obj = site.objects[prj.object] || {};
   const h = obj.height || 150;
   /* The tile art is decorative: the link's own text says "Tubi, 360
      campaign", so repeating it in alt text would double-announce it. */
   const spec = prj.tile || {
-    src: `assets/img/objects/${prj.object}.webp`,
+    src: tileSrc(prj.slug),
     width: obj.width || 200,
     height: obj.height || 200,
     alt: '',

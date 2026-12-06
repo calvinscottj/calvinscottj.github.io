@@ -1,0 +1,11 @@
+# Calvin's full-size source exports live in assets/img/ alongside the site.
+# They are the originals to re-export from, not files the site serves, and
+# they run to tens of megabytes — so they stay out of the repo.
+# The trimmed, sized versions the site actually uses are in
+# assets/img/objects/ and ARE committed.
+assets/img/*.png
+assets/img/*.psd
+assets/img/*.ai
+assets/img/*.tif
+assets/img/*.tiff
+.DS_Store

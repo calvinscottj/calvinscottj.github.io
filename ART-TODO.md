@@ -1,6 +1,6 @@
 # Art still to drop in
 
-32 grey boxes left on the site.
+26 grey boxes left on the site.
 
 Save your file at the exact path shown, then run `node build.js`.
 The box becomes your image. Nothing else to change.
@@ -9,12 +9,6 @@ This file is rewritten every build, so it is always current.
 
 ## Home page  /
 
-- [ ] `assets/img/objects/psp-umd.webp` &mdash; 166&times;166
-- [ ] `assets/img/objects/tape-recorder.webp` &mdash; 200&times;151
-- [ ] `assets/img/objects/toy-figure.webp` &mdash; 120&times;260
-- [ ] `assets/img/objects/tamagotchi.webp` &mdash; 108&times;143
-- [ ] `assets/img/objects/camera.webp` &mdash; 205&times;143
-- [ ] `assets/img/objects/gbc-cartridge.webp` &mdash; 138&times;151
 - [ ] `assets/img/character/calvino.webp` &mdash; 420&times;620
 - [ ] `assets/img/loops/loop-1.webp` &mdash; 320&times;180
 - [ ] `assets/img/loops/loop-2.webp` &mdash; 320&times;180
