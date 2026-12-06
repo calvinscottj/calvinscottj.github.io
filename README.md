@@ -55,18 +55,32 @@ To fill one in: save your art at exactly that path and filename, then run
 `node build.js`. The box becomes your image. Nothing else to change.
 
 ```
-assets/img/objects/psp-umd.webp     ← the six home-page object tiles
-assets/img/character/calvino.webp   ← the pixel-art character
-assets/img/character/wordmark.webp  ← the big 90s wordmark
-assets/img/character/logo.webp      ← the small logo in the header
+assets/img/objects/<slug>.webp      ← the six home-page object tiles
+assets/img/character/logo.webp      ← the logo, which is the whole masthead
+assets/img/covers/<slug>.webp       ← cover frames for Breadth of work
 assets/img/<slug>/…                 ← everything on a project page
-assets/img/loops/…                  ← the strip at the bottom of home
+assets/sketches/…                   ← the Play page's PDFs
 ```
 
-Export **WebP** (or AVIF) where you can — smaller files, same quality. Keep
-anything on the first screen under 300 KB. If a size in the JSON doesn't
-match your real file, update `width` and `height` so the page doesn't jump
-while it loads.
+Export **WebP** (or AVIF) where you can — smaller files, same quality. If a
+size in the JSON doesn't match your real file, update `width` and `height`
+so the page doesn't jump while it loads.
+
+### The objects are PNG on disk and WebP on the web
+`assets/img/objects/` holds both: the trimmed PNG you export from, and a
+WebP beside it. The build looks for `.avif`, then `.webp`, then `.png`, and
+serves the first one it finds — so the WebP is what goes out, and the PNG
+stays as the thing to re-export from.
+
+When you replace an object, save the PNG and make the WebP next to it:
+
+```bash
+cwebp -q 88 -alpha_q 100 assets/img/objects/tubi.png -o assets/img/objects/tubi.webp
+```
+
+That one change took the home page's first screen from 2.8 MB to 462 KB.
+If you skip the WebP step nothing breaks — the build just falls back to
+your PNG, and the page gets heavy again.
 
 `build.js` also prints that list in the terminal every time you run it.
 
