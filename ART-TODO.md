@@ -1,6 +1,6 @@
 # Art still to drop in
 
-26 grey boxes left on the site.
+24 grey boxes left on the site.
 
 Save your file at the exact path shown, then run `node build.js`.
 The box becomes your image. Nothing else to change.
@@ -9,12 +9,10 @@ This file is rewritten every build, so it is always current.
 
 ## Home page  /
 
-- [ ] `assets/img/character/calvino.webp` &mdash; 420&times;620
 - [ ] `assets/img/loops/loop-1.webp` &mdash; 320&times;180
 - [ ] `assets/img/loops/loop-2.webp` &mdash; 320&times;180
 - [ ] `assets/img/loops/loop-3.webp` &mdash; 320&times;180
 - [ ] `assets/img/loops/loop-4.webp` &mdash; 320&times;180
-- [ ] `assets/img/character/logo.webp` &mdash; 160&times;44
 
 ## Tubi  /work/tubi/
 

@@ -36,10 +36,10 @@
     ],
     "logoSlot": {
       "image": {
-        "src": "assets/img/character/logo.webp",
-        "width": 160,
-        "height": 44,
-        "alt": "[ALT] Calvin Scott logo"
+        "src": "assets/img/character/logo.png",
+        "width": 920,
+        "height": 407,
+        "alt": "Calvin Scott, Art Director"
       }
     },
     "objects": {
@@ -64,22 +64,6 @@
     },
     "home": {
       "tilesPerStack": 3,
-      "shelfRows": true,
-      "characterSlot": {
-        "position": "right",
-        "image": {
-          "src": "assets/img/character/calvino.webp",
-          "width": 420,
-          "height": 620,
-          "alt": "[ALT] Calvino, pixel-art character"
-        }
-      },
-      "wordmarkSlot": {
-        "src": "assets/img/character/wordmark.webp",
-        "width": 520,
-        "height": 140,
-        "alt": "[ALT] Calvin Scott wordmark"
-      },
       "loopStrip": {
         "enabled": true,
         "heading": "Odds and ends",
@@ -109,7 +93,8 @@
             "alt": "[ALT] loop 4"
           }
         ]
-      }
+      },
+      "_shelvesNote": "tilesPerStack is how many tiles sit on one shelf. 3 gives two shelves of three."
     },
     "about": {
       "heading": "About",

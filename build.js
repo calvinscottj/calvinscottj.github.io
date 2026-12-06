@@ -218,7 +218,7 @@ function tile(site, prj, page) {
       ${art(spec, { base: page.base, lazy: false, heightPx: h, className: 'tile-img' })}
     </span>
     <span class="tile-label">
-      <span class="tile-brand">${esc(prj.brand)}</span>
+      <span class="vh">${esc(prj.brand)}</span>
       <span class="tile-format">${esc(prj.format)}</span>
       ${flag}
     </span>
@@ -273,10 +273,10 @@ function renderHome(site, projects, T) {
   const per = site.home.tilesPerStack || 3;
 
   /*
-   * One flat list in slot order 1..6. The stylesheet turns it into stacks of
-   * `per` (grid-auto-flow: column) on wide screens and a single 1-to-6
-   * column on phones, so source order and reading order always match and a
-   * seventh project just starts another stack.
+   * One flat list in slot order 1..6, filling each shelf left to right. The
+   * stylesheet lays it out as equal columns on wide screens and a single
+   * 1-to-6 column on phones, so source order and reading order always match
+   * and a seventh project simply joins the last shelf.
    */
   const tilesHtml = listed.map((prj) => tile(site, prj, p)).join('\n  ');
 
@@ -290,32 +290,22 @@ function renderHome(site, projects, T) {
   const heroContact = contactBits(site, 'contact-link');
 
   /*
-   * The wordmark is a swap-in slot: once the art file exists it becomes the
-   * h1 (with the name kept for screen readers), and until then the h1 is
-   * plain type with a small note saying where the art goes.
+   * Calvin's logo already says his name and his title, so on the home page
+   * it IS the h1. The words stay in the markup for screen readers and
+   * search engines, just not on screen.
    */
-  const wm = site.home.wordmarkSlot;
-  const wmReady = wm && exists(wm.src);
-  const h1 = wmReady
-    ? `<h1 class="wordmark wordmark--art">${art(wm, {
-        base: '',
-        lazy: false,
-        className: 'wordmark-art',
-      })}<span class="vh">${esc(site.name)}</span></h1>`
+  const logo = site.logoSlot && site.logoSlot.image;
+  const h1 = logo
+    ? `<h1 class="wordmark wordmark--art">${art(
+        { ...logo, alt: '' },
+        { base: '', lazy: false, className: 'hero-logo' }
+      )}<span class="vh">${esc(site.name)} &mdash; ${esc(site.role)}</span></h1>`
     : `<h1 class="wordmark">${esc(site.name)}</h1>`;
-  const wmNote =
-    !wmReady && wm
-      ? `<p class="slot-note">Wordmark art goes here &mdash; <code>${esc(
-          wm.src
-        )}</code>, ${wm.width}&times;${wm.height}</p>`
-      : '';
 
   const main = `<main id="main">
 <section class="hero">
   <div class="hero-type">
     ${h1}
-    ${wmNote}
-    <p class="role">${esc(site.role)}${site.studio ? ` &middot; ${esc(site.studio)}` : ''}</p>
     <p class="tagline">${esc(site.tagline)}</p>
   </div>
   <p class="contact">
@@ -323,10 +313,10 @@ function renderHome(site, projects, T) {
   </p>
 </section>
 
-<section class="stage stage--character-${esc(ch.position || 'right')}" aria-labelledby="work-h">
+<section class="stage${ch.image ? ` stage--character-${esc(ch.position || 'right')}` : ' stage--wide'}" aria-labelledby="work-h">
   <h2 class="hd-small" id="work-h">Selected work</h2>
   <div class="stage-inner">
-    <ul class="shelf" style="--rows:${per}">
+    <ul class="shelf" style="--cols:${per}">
   ${tilesHtml}
     </ul>
     ${character}
