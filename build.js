@@ -92,7 +92,7 @@ function art(spec, opts = {}) {
 
   if (exists(spec.src)) {
     return (
-      `<img class="${cls}" src="${esc(o.base + spec.src)}" alt="${esc(spec.alt || '')}"` +
+      `<img class="${cls}" src="${esc(o.base + spec.src)}" alt="${esc(altOf(spec))}"` +
       ` width="${w}" height="${h}"` +
       (o.lazy ? ' loading="lazy" decoding="async"' : ' decoding="async"') +
       (o.sizes ? ` sizes="${esc(o.sizes)}"` : '') +
@@ -101,6 +101,8 @@ function art(spec, opts = {}) {
   }
 
   missing.push({ src: spec.src, width: w, height: h, where, alt: spec.alt });
+  /* not made yet: leave a gap, not a grey box */
+  if (HIDE) return '';
   const name = spec.src.split('/').pop();
   /* alt:"" means decorative — the surrounding link or caption already names
      it, so the placeholder box is hidden from screen readers too. */
@@ -125,6 +127,69 @@ function art(spec, opts = {}) {
  */
 const isSlot = (v) => typeof v === 'string' && v.trim().startsWith('[');
 
+/*
+ * Unfinished work is kept off the live site, not deleted. HIDE is set from
+ * site.hideUnfinished (on unless the data file turns it off). With it on:
+ *   - a [FILLER: …] slot renders as nothing, and whatever wrapped it goes
+ *     too, so there is never an empty paragraph or a stray heading;
+ *   - art that is not on disk renders as nothing instead of a grey box;
+ *   - an "[ALT] x" alt becomes "x", since the image itself is real.
+ * Everything skipped is still recorded, and comes out in TODO.md.
+ */
+let HIDE = true;
+const skipped = [];
+
+/*
+ * A page still needs a description for search results and link previews
+ * even while the written one is a slot, so these fall back to the facts
+ * already in the data file rather than to nothing.
+ */
+function siteDesc(site) {
+  const written = txt(site.description, 'the site description (search results, link previews)');
+  if (written) return written;
+  return [site.name, site.role].filter(Boolean).join(' — ') +
+    (site.studio ? `. ${site.studio}.` : '.');
+}
+function projDesc(prj) {
+  const written = txt(prj.description);
+  if (written) return written;
+  return [prj.brand, prj.line || prj.format].filter(Boolean).join(' — ') + '.';
+}
+
+/*
+ * An image only counts as content if it is on disk, once hiding is on.
+ * Filtering happens before art() runs, so record the miss here instead —
+ * otherwise hiding a picture would also hide it from the to-do list.
+ */
+function shown(it) {
+  if (!it || !it.src) return false;
+  if (exists(it.src)) return true;
+  missing.push({
+    src: it.src,
+    width: it.width || 800,
+    height: it.height || 600,
+    where,
+    alt: it.alt,
+  });
+  return !HIDE;
+}
+
+/* visible copy: a slot becomes empty, so the caller can drop its wrapper */
+function txt(v, note) {
+  if (!isSlot(v)) return v || '';
+  if (note) skipped.push({ kind: 'text', what: note, text: String(v), where });
+  return HIDE ? '' : v;
+}
+
+/* alt text: the image is real even when its description is still a stub */
+function altOf(spec) {
+  const a = spec && spec.alt;
+  if (typeof a !== 'string') return '';
+  if (!isSlot(a)) return a;
+  const stripped = a.replace(/^\s*\[[^\]]*\]\s*/, '');
+  return HIDE ? stripped : a;
+}
+
 function cLink(href, text, cls, rel) {
   if (isSlot(text)) return `<span class="${cls} ph-text">${esc(text)}</span>`;
   return `<a class="${cls}" href="${esc(href)}"${rel ? ` rel="${rel}"` : ''}>${esc(text)}</a>`;
@@ -144,7 +209,7 @@ function contactBits(site, cls) {
 
 function head(site, page, T) {
   const title = page.title;
-  const desc = page.description || site.description || '';
+  const desc = page.description || siteDesc(site) || '';
   const ogImg = page.shareImage || site.shareImage;
   return fill(T.head, {
     TITLE: esc(title),
@@ -152,7 +217,9 @@ function head(site, page, T) {
     CANONICAL: esc(abs(site.siteUrl, page.path)),
     OG_TYPE: page.ogType || 'website',
     OG_IMAGE: esc(abs(site.siteUrl, ogImg)),
-    OG_IMAGE_ALT: esc(page.shareImageAlt || site.shareImageAlt || title),
+    OG_IMAGE_ALT: esc(
+      altOf({ alt: page.shareImageAlt }) || altOf({ alt: site.shareImageAlt }) || title
+    ),
     SITE_NAME: esc(site.name),
     BASE: esc(page.base),
     CSSV: assetVersion('assets/css/site.css'),
@@ -269,7 +336,7 @@ function renderHome(site, projects, T) {
   where = 'Home page  /';
   const p = {
     title: site.homeTitle,
-    description: site.description,
+    description: siteDesc(site),
     path: '',
     base: '',
     navHref: '/',
@@ -376,12 +443,23 @@ function moduleHtml(m, prj, p, i) {
   const heading = m.heading
     ? `<h3 class="hd-module" id="${headingId}">${esc(m.heading)}</h3>`
     : '';
-  const note = m.note ? `<p class="module-note">${esc(m.note)}</p>` : '';
-  const wrap = (inner, cls) =>
-    `<section class="module module--${cls}"${m.heading ? ` aria-labelledby="${headingId}"` : ''}>
+  const noteText = txt(m.note, `module note (${m.heading || m.type})`);
+  const note = noteText ? `<p class="module-note">${esc(noteText)}</p>` : '';
+  /*
+   * A module whose pictures are all still to come renders as nothing —
+   * heading included — rather than as an empty frame under a title.
+   */
+  const wrap = (inner, cls) => {
+    const bare = inner.replace(/<[^>]*>/g, '').trim();
+    const hasMedia = /<(img|iframe|video|a |div class="video)/.test(inner);
+    if (HIDE && !bare && !hasMedia) return '';
+    return `<section class="module module--${cls}"${
+      m.heading ? ` aria-labelledby="${headingId}"` : ''
+    }>
   ${heading}${note}
   ${inner}
 </section>`;
+  };
 
   switch (m.type) {
     case 'video':
@@ -397,7 +475,7 @@ function moduleHtml(m, prj, p, i) {
           (v) => `<li class="video-cell">
       <figure>
         ${videoEmbed({ aspect: m.aspect, provider: m.provider, ...v }, prj, p)}
-        ${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}
+        ${(() => { const c = txt(v.caption, 'video caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
         )
@@ -413,11 +491,12 @@ function moduleHtml(m, prj, p, i) {
 
     case 'carousel': {
       const items = (m.items || [])
+        .filter(shown)
         .map(
           (it, i) => `<li class="car-cell" id="${prj.slug}-${m.key || 'car'}-${i + 1}">
       <figure>
         ${art(it, { base: p.base, className: 'car-img' })}
-        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
+        ${(() => { const c = txt(it.caption, 'image caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
         )
@@ -434,11 +513,12 @@ function moduleHtml(m, prj, p, i) {
 
     case 'stills': {
       const items = (m.items || [])
+        .filter(shown)
         .map(
           (it) => `<li class="still-cell">
       <figure>
         ${art(it, { base: p.base, className: 'still-img', sizes: '(max-width: 800px) 100vw, 50vw' })}
-        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
+        ${(() => { const c = txt(it.caption, 'image caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
         )
@@ -453,11 +533,12 @@ function moduleHtml(m, prj, p, i) {
 
     case 'mockup': {
       const items = (m.items || [])
+        .filter(shown)
         .map(
           (it) => `<li class="mock-cell">
       <figure>
         ${art(it, { base: p.base, className: 'mock-img' })}
-        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
+        ${(() => { const c = txt(it.caption, 'image caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
         )
@@ -487,14 +568,17 @@ function moduleHtml(m, prj, p, i) {
     }
 
     case 'process': {
-      const items = (m.items || [])
+      const shownItems = (m.items || []).filter(shown);
+      const items = shownItems
         .map((it) => `<li class="peek-cell">${art(it, { base: p.base })}</li>`)
         .join('\n      ');
+      const bodyText = txt(m.body, `module body (${m.heading || m.type})`);
+      if (HIDE && !items && !bodyText) return '';
       return wrap(
         `<details class="peek">
     <summary>${esc(m.summary || 'Process peek')}</summary>
     <div class="peek-body">
-      ${m.body ? `<p>${esc(m.body)}</p>` : ''}
+      ${bodyText ? `<p>${esc(bodyText)}</p>` : ''}
       ${items ? `<ul class="peek-grid">\n      ${items}\n      </ul>` : ''}
     </div>
   </details>`,
@@ -517,7 +601,7 @@ function renderProject(site, projects, i, T) {
   where = `${prj.brand}  /work/${prj.slug}/`;
   const p = {
     title: `${prj.brand}${prj.line ? ' — ' + prj.line : ''} | ${site.name}, ${site.role}`,
-    description: prj.description,
+    description: projDesc(prj),
     path: `work/${prj.slug}/`,
     base: '../../',
     navHref: '/',
@@ -544,21 +628,34 @@ function renderProject(site, projects, i, T) {
   };
 
   const credits = (prj.credits || [])
+    .map((cr) => ({
+      role: cr.role,
+      names: (cr.names || []).filter((n) => {
+        if (!isSlot(n)) return true;
+        skipped.push({ kind: 'text', what: `a name under "${cr.role}"`, text: n, where });
+        return !HIDE;
+      }),
+    }))
+    .filter((cr) => cr.names.length)
     .map(
       (cr) => `<div class="credit">
       <dt>${esc(cr.role)}</dt>
-      <dd>${(cr.names || []).map(creditName).join(', ')}</dd>
+      <dd>${cr.names.map(creditName).join(', ')}</dd>
     </div>`
     )
     .join('\n    ');
 
   const work = (prj.modules || []).map((m, i) => moduleHtml(m, prj, p, i)).join('\n\n');
 
-  const deeper = (prj.deeper || []).length
+  /* the heading goes with the paragraphs: no "The thinking" over nothing */
+  const deeperText = (prj.deeper || [])
+    .map((t) => txt(t, 'a "The thinking" paragraph'))
+    .filter(Boolean);
+  const deeper = deeperText.length
     ? `<section class="deeper" aria-labelledby="deeper-h">
   <h2 class="hd-section" id="deeper-h">${esc(prj.deeperHeading || 'The thinking')}</h2>
   <div class="prose prose--deeper">
-    ${(prj.deeper || []).map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
+    ${deeperText.map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
   </div>
 </section>`
     : '';
@@ -580,16 +677,17 @@ function renderProject(site, projects, i, T) {
 </section>`
     : '';
 
-  const bts = (prj.bts || []).length
+  const btsItems = (prj.bts || []).filter(shown);
+  const bts = btsItems.length
     ? `<section class="bts" aria-labelledby="bts-h">
   <h2 class="hd-section" id="bts-h">${esc(prj.btsHeading || 'Behind the scenes')}</h2>
   <ul class="bts-grid">
-    ${(prj.bts || [])
+    ${btsItems
       .map(
         (it) => `<li class="bts-cell">
       <figure>
         ${art(it, { base: p.base, className: 'bts-img' })}
-        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
+        ${(() => { const c = txt(it.caption, 'image caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
       )
@@ -620,7 +718,7 @@ function renderProject(site, projects, i, T) {
       ${prj.wip ? `<span class="tile-flag tile-flag--page">${esc(prj.wip)}</span>` : ''}
     </p>
     <h1 class="line">${esc(prj.line || prj.brand)}</h1>
-    <p class="summary">${esc(prj.description)}</p>
+    ${(() => { const d = txt(prj.description, 'the project description'); return d ? `<p class="summary">${esc(d)}</p>` : ''; })()}
     <dl class="credits">
     ${credits}
     </dl>
@@ -670,7 +768,7 @@ function renderWorkIndex(site, projects, T) {
   where = 'More Work  /work/';
   const p = {
     title: `Work — ${site.name}, ${site.role}`,
-    description: site.description,
+    description: siteDesc(site),
     path: 'work/',
     base: '../',
     navHref: '/work/',
@@ -709,7 +807,7 @@ function renderWorkIndex(site, projects, T) {
 <article class="workindex">
   <header class="about-top">
     <h1 class="line">Work</h1>
-    <p class="summary">${esc(site.workIndexLede || '')}</p>
+    ${(() => { const l = txt(site.workIndexLede, 'the More Work intro line'); return l ? `<p class="summary">${esc(l)}</p>` : ''; })()}
   </header>
   ${list(featured)}
   ${
@@ -732,7 +830,7 @@ function renderAbout(site, T) {
     {
       out: 'about/index.html',
       title: `About — ${site.name}, ${site.role}`,
-      description: a.description || site.description,
+      description: a.description || siteDesc(site),
       path: 'about/',
       base: '../',
       navHref: '/about/',
@@ -824,7 +922,7 @@ function renderPlay(site, T) {
         (it) => `<li class="play-cell">
       <figure>
         ${art(it, { base: p.base })}
-        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
+        ${(() => { const c = txt(it.caption, 'image caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
       )
@@ -869,6 +967,8 @@ function render404(site, T) {
 function main() {
   const data = JSON.parse(read('data/projects.json'));
   const site = data.site;
+  /* unfinished work stays off the live site unless the data file says otherwise */
+  HIDE = site.hideUnfinished !== false;
   const projects = data.projects || [];
 
   const T = {
@@ -910,7 +1010,12 @@ function main() {
   console.log(`built ${written.length} pages:`);
   written.slice(0, -0 || undefined).forEach((w) => console.log('  ' + w));
 
-  /* ART-TODO.md: one checklist of every grey box still on the site */
+  /*
+   * TODO.md: everything still unfinished, in one checklist. The art comes
+   * from what the render actually looked for; the writing comes from
+   * walking the data file for [FILLER: …] slots, so the list is complete
+   * rather than only what this build happened to touch.
+   */
   const seen = new Set();
   const uniq = missing.filter((m) => !seen.has(m.src) && seen.add(m.src));
 
@@ -920,44 +1025,86 @@ function main() {
     groups.get(m.where).push(m);
   }
 
-  let md = `# Art still to drop in\n\n`;
-  md += `${uniq.length} grey box${uniq.length === 1 ? '' : 'es'} left on the site.\n\n`;
-  md += `Save your file at the exact path shown, then run \`node build.js\`.\n`;
-  md += `The box becomes your image. Nothing else to change.\n\n`;
-  md += `This file is rewritten every build, so it is always current.\n`;
-  for (const [place, items] of groups) {
-    md += `\n## ${place}\n\n`;
-    for (const m of items) {
-      md += `- [ ] \`${m.src}\` &mdash; ${m.width}&times;${m.height}\n`;
+  /* every [FILLER: …] left in data/projects.json, with the path to it */
+  const slots = [];
+  (function walk(node, path) {
+    if (Array.isArray(node)) node.forEach((v, i) => walk(v, `${path}[${i}]`));
+    else if (node && typeof node === 'object')
+      for (const k of Object.keys(node)) walk(node[k], path ? `${path}.${k}` : k);
+    else if (typeof node === 'string' && /^\s*\[FILLER/.test(node))
+      slots.push({ path, text: node.replace(/^\s*\[FILLER:\s*/, '').replace(/\]\s*$/, '') });
+  })(data, '');
+
+  const prettyPath = (path) => {
+    const m = path.match(/^projects\[(\d+)\]\.(.*)$/);
+    if (!m) return path.replace(/^site\./, '');
+    const prj = (data.projects || [])[Number(m[1])] || {};
+    return `${prj.brand || prj.slug} — ${m[2]}`;
+  };
+
+  const total = uniq.length + slots.length + pendingVideos.length;
+
+  let md = `# To do\n\n`;
+  md += total
+    ? `${total} thing${total === 1 ? '' : 's'} left: `
+    : `Nothing left. `;
+  md += `${slots.length} to write, ${uniq.length} image${
+    uniq.length === 1 ? '' : 's'
+  } to make`;
+  md += pendingVideos.length ? `, ${pendingVideos.length} video link${pendingVideos.length === 1 ? '' : 's'}` : '';
+  md += `.\n\n`;
+  md += `**None of this shows on the live site.** \`site.hideUnfinished\` is\n`;
+  md += `${data.site.hideUnfinished === false ? '**off**' : 'on'}, so an unwritten line renders as nothing and art that is not\n`;
+  md += `on disk leaves no grey box — a section with nothing in it drops out\n`;
+  md += `entirely rather than showing an empty frame.\n\n`;
+  md += `To see the gaps while you work, set \`"hideUnfinished": false\` in\n`;
+  md += `\`data/projects.json\` and rebuild. Set it back to \`true\` before you push.\n\n`;
+  md += `This file is rewritten on every build, so it is always current.\n`;
+
+  if (slots.length) {
+    md += `\n---\n\n## Writing\n\n`;
+    md += `Each line is a field in \`data/projects.json\`. Replace the whole\n`;
+    md += `\`[FILLER: …]\` string with your own words.\n\n`;
+    for (const sl of slots) {
+      md += `- [ ] **${prettyPath(sl.path)}**  \n      _${sl.text}_  \n      \`${sl.path}\`\n`;
     }
   }
+
+  if (uniq.length) {
+    md += `\n---\n\n## Art\n\n`;
+    md += `Save your file at the exact path shown, then run \`node build.js\`.\n`;
+    md += `Nothing else to change.\n`;
+    for (const [place, items] of groups) {
+      md += `\n### ${place}\n\n`;
+      for (const m of items) md += `- [ ] \`${m.src}\` &mdash; ${m.width}&times;${m.height}\n`;
+    }
+  }
+
   if (pendingVideos.length) {
     const vg = new Map();
     for (const v of pendingVideos) {
       if (!vg.has(v.where)) vg.set(v.where, []);
       vg.get(v.where).push(v);
     }
-    md += `\n---\n\n# Video links still to add\n\n`;
-    md += `${pendingVideos.length} video slot${pendingVideos.length === 1 ? '' : 's'} are waiting for a `;
-    md += `YouTube or Vimeo link, not for art.\n\n`;
-    md += `In \`data/projects.json\`, set that video's \`"id"\` — the part of a\n`;
-    md += `YouTube link after \`v=\`, or the number on a Vimeo link — and set\n`;
-    md += `\`"provider"\` to \`"youtube"\` or \`"vimeo"\`.\n`;
+    md += `\n---\n\n## Video links\n\n`;
+    md += `Set that video's \`"id"\` — the part of a YouTube link after \`v=\`, or\n`;
+    md += `the number on a Vimeo link — and \`"provider"\` to \`"youtube"\` or\n`;
+    md += `\`"vimeo"\`. An unlisted Vimeo video also needs its \`"hash"\`.\n`;
     for (const [place, items] of vg) {
-      md += `\n## ${place}\n\n`;
+      md += `\n### ${place}\n\n`;
       for (const v of items) md += `- [ ] ${v.label} &mdash; ${v.aspect}\n`;
     }
   }
 
-  written.push(write('ART-TODO.md', md));
+  written.push(write('TODO.md', md));
 
-  if (uniq.length) {
-    console.log(`\n${uniq.length} placeholder box${uniq.length === 1 ? '' : 'es'} left — see ART-TODO.md`);
-    for (const [place, items] of groups) {
-      console.log(`\n  ${place}`);
-      items.forEach((m) => console.log(`    ${m.src}  (${m.width}x${m.height})`));
-    }
-  }
+  console.log(
+    `\n${total} to do — see TODO.md  (${slots.length} to write, ${uniq.length} image${
+      uniq.length === 1 ? '' : 's'
+    }${pendingVideos.length ? `, ${pendingVideos.length} video link${pendingVideos.length === 1 ? '' : 's'}` : ''})`
+  );
+  if (HIDE) console.log('  none of it shows on the site: site.hideUnfinished is on');
+
 }
 
 main();
