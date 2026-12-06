@@ -527,11 +527,27 @@ function renderProject(site, projects, i, T) {
     scripts: `  <script type="module" src="../../assets/js/main.mjs?v=${assetVersion('assets/js/main.mjs')}"></script>`,
   };
 
+  /*
+   * A collaborator's name links to their portfolio. site.people holds one
+   * URL per person; a project can override it in "creditLinks" to point at
+   * that person's page for this piece of work rather than their front door.
+   * Calvin is not in the map — this is his site.
+   */
+  const peopleUrl = (name) =>
+    (prj.creditLinks || {})[name] || (site.people || {})[name] || '';
+  const creditName = (name) => {
+    const href = peopleUrl(name);
+    if (!href) return esc(name);
+    return `<a class="credit-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(
+      name
+    )}<span class="vh"> (opens in a new tab)</span></a>`;
+  };
+
   const credits = (prj.credits || [])
     .map(
       (cr) => `<div class="credit">
       <dt>${esc(cr.role)}</dt>
-      <dd>${esc((cr.names || []).join(', '))}</dd>
+      <dd>${(cr.names || []).map(creditName).join(', ')}</dd>
     </div>`
     )
     .join('\n    ');
@@ -771,7 +787,38 @@ function renderPlay(site, T) {
     <h1 class="line">${esc(pl.heading || 'Play')}</h1>
     <p class="summary">${esc(pl.lede || '')}</p>
   </header>
-  <ul class="play-grid">
+  ${
+    (pl.links || []).length
+      ? `<section class="play-links" aria-labelledby="pl-h">
+    <h2 class="hd-section" id="pl-h">${esc(pl.linksHeading || 'Scripts')}</h2>
+    ${pl.note ? `<p class="play-note">${esc(pl.note)}</p>` : ''}
+    <ul class="pl-list">
+      ${(pl.links || [])
+        .map(
+          (l) => `<li class="pl-cell">
+        <a class="pl-link" href="${esc(p.base + l.href)}"${
+            /\.pdf$/i.test(l.href) ? ' type="application/pdf"' : ''
+          }>
+          <span class="pl-label">${esc(l.label)}</span>
+          <span class="pl-meta">${esc(l.meta || 'PDF')}</span>
+        </a>
+      </li>`
+        )
+        .join('\n      ')}
+    </ul>
+    ${
+      pl.linkOut
+        ? `<p class="play-out"><a class="btn" href="${esc(pl.linkOut.href)}" rel="noopener">${esc(
+            pl.linkOut.label
+          )}</a></p>`
+        : ''
+    }
+  </section>`
+      : ''
+  }
+  ${
+    (pl.items || []).length
+      ? `<ul class="play-grid">
     ${(pl.items || [])
       .map(
         (it) => `<li class="play-cell">
@@ -782,7 +829,9 @@ function renderPlay(site, T) {
     </li>`
       )
       .join('\n    ')}
-  </ul>
+  </ul>`
+      : ''
+  }
 </article>
 </main>`,
     },

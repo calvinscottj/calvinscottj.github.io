@@ -1,6 +1,6 @@
 # Art still to drop in
 
-12 grey boxes left on the site.
+9 grey boxes left on the site.
 
 Save your file at the exact path shown, then run `node build.js`.
 The box becomes your image. Nothing else to change.
@@ -30,9 +30,3 @@ This file is rewritten every build, so it is always current.
 ## About page  /about/
 
 - [ ] `assets/img/about/portrait.webp` &mdash; 640&times;800
-
-## Play page  /play/
-
-- [ ] `assets/img/play/play-1.webp` &mdash; 800&times;800
-- [ ] `assets/img/play/play-2.webp` &mdash; 800&times;800
-- [ ] `assets/img/play/play-3.webp` &mdash; 800&times;800

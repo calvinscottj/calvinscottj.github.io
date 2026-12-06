@@ -72,11 +72,11 @@
     },
     "about": {
       "heading": "About",
-      "lede": "[FILLER: one sentence on who you are and what you make.]",
+      "lede": "I believe in YouTube University.",
       "paragraphs": [
-        "[FILLER: paragraph one — how you got to art direction, in your own voice.]",
-        "[FILLER: paragraph two — how you work, what you are good at, what you are chasing.]",
-        "[FILLER: paragraph three — the human line. Keep it short.]"
+        "Instilled in me by a high school radio broadcast teacher, I have always held the belief that anything can be self taught with the right resources. Whether it's plant care, motion graphics, or a working teddy bear animatronic, any idea can come to pass if you have the determination to experiment and dig through the internet for answers and explanations.",
+        "It is this idea that draws me to advertising, and makes being a creative so much fun. The enrichment and joy that comes from problem solving a tough execution drives me each day, and I have yet to discover an idea that couldn't be MacGyvered to life.",
+        "I have taken this attitude to organizations such as C-SPAN, Qolsys, and the BYU Marriott School of Business, and hope to take it to a New York City production house or ad agency one day. Wherever I go I'll be excited to swing at every pitch I get and am eager to see what I am capable of."
       ],
       "portrait": {
         "src": "assets/img/about/portrait.webp",
@@ -86,52 +86,69 @@
       },
       "lists": [
         {
-          "heading": "Tools",
+          "heading": "Worked with",
           "items": [
-            "[FILLER: tool]",
-            "[FILLER: tool]",
-            "[FILLER: tool]"
+            "C-SPAN",
+            "Qolsys",
+            "BYU Marriott School of Business",
+            "BYU AdLab"
           ]
         },
         {
-          "heading": "Recognition",
+          "heading": "Based in",
           "items": [
-            "[FILLER: award or show]",
-            "[FILLER: award or show]"
+            "Provo, Utah"
           ]
         }
       ]
     },
     "play": {
       "heading": "Play",
-      "lede": "[FILLER: one line — side projects, drawings, things made for no client.]",
-      "items": [
+      "lede": "Sketch comedy with Divine Comedy, my university's sketch group.",
+      "linksHeading": "Sketches I wrote",
+      "note": "As a member of this group, I have written, acted in, and helped other comedians to produce sketches for shows. Below are links to the PDFs of the sketches I have personally written.",
+      "links": [
         {
-          "src": "assets/img/play/play-1.webp",
-          "width": 800,
-          "height": 800,
-          "alt": "[ALT] play piece 1",
-          "caption": "[FILLER: caption]"
+          "label": "The Carpenter",
+          "href": "assets/sketches/carpenter.pdf",
+          "meta": "PDF"
         },
         {
-          "src": "assets/img/play/play-2.webp",
-          "width": 800,
-          "height": 800,
-          "alt": "[ALT] play piece 2",
-          "caption": "[FILLER: caption]"
+          "label": "The Presentation",
+          "href": "assets/sketches/presentation.pdf",
+          "meta": "PDF"
         },
         {
-          "src": "assets/img/play/play-3.webp",
-          "width": 800,
-          "height": 800,
-          "alt": "[ALT] play piece 3",
-          "caption": "[FILLER: caption]"
+          "label": "The Bards",
+          "href": "assets/sketches/bards.pdf",
+          "meta": "PDF"
+        },
+        {
+          "label": "Book Signing",
+          "href": "assets/sketches/book-signing.pdf",
+          "meta": "PDF"
+        },
+        {
+          "label": "Our New Majors",
+          "href": "assets/sketches/new-majors.pdf",
+          "meta": "PDF"
         }
-      ]
+      ],
+      "items": [],
+      "linkOut": {
+        "label": "Watch Divine Comedy on YouTube",
+        "href": "https://www.youtube.com/user/BYUDivineComedy"
+      }
     },
     "_objectsNote": "One shared scale: about 4.6 px per mm of the real object, so the three formats stay true to each other. Nudge all three heights by the same ratio to resize every object at once.",
     "workIndexLede": "[FILLER: one line introducing the full list of work.]",
-    "workIndexMoreHeading": "Breadth of work"
+    "workIndexMoreHeading": "Breadth of work",
+    "people": {
+      "Isaac Leonard": "https://www.isaac-leonard.com/",
+      "Miriam Zeidner": "https://miriamzeidner.xyz/",
+      "Abby Johnson": "https://abby-johnson.com/",
+      "Tommy Van Dyke": "https://tommyvandyke.com/"
+    }
   },
   "projects": [
     {
@@ -144,7 +161,13 @@
       "shareImage": "assets/img/tubi/spot-poster.webp",
       "credits": [
         {
-          "role": "Art Director",
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Directors",
           "names": [
             "Calvin Scott",
             "Abby Johnson"
@@ -160,6 +183,32 @@
           "role": "Director of Photography",
           "names": [
             "Isaac Leonard"
+          ]
+        },
+        {
+          "role": "Gaffer",
+          "names": [
+            "Ethan Berkey"
+          ]
+        },
+        {
+          "role": "1st AC",
+          "names": [
+            "Roxy Davis"
+          ]
+        },
+        {
+          "role": "Grip",
+          "names": [
+            "Laityn Jane",
+            "Jude Henrie",
+            "Matt Merritt"
+          ]
+        },
+        {
+          "role": "Behind the scenes",
+          "names": [
+            "Fabricio Romero"
           ]
         }
       ],
@@ -325,6 +374,9 @@
       "tileLayout": {
         "rotate": -7,
         "raise": 0
+      },
+      "creditLinks": {
+        "Miriam Zeidner": "https://miriamzeidner.xyz/2/"
       }
     },
     {
@@ -586,13 +638,13 @@
         {
           "role": "Copywriter",
           "names": [
-            "[FILLER: name]"
+            "Miriam Zeidner"
           ]
         },
         {
-          "role": "Collaborators",
+          "role": "Strategist",
           "names": [
-            "[FILLER: name]"
+            "Paige Rowley"
           ]
         }
       ],
@@ -654,21 +706,53 @@
       "shareImage": "assets/img/atlantic/spot-poster.webp",
       "credits": [
         {
-          "role": "Art Director",
+          "role": "Director / DP",
           "names": [
-            "Calvin Scott"
+            "Isaac Leonard"
+          ]
+        },
+        {
+          "role": "Produced by",
+          "names": [
+            "Tommy Van Dyke"
           ]
         },
         {
           "role": "Copywriter",
           "names": [
-            "[FILLER: name]"
+            "Miriam Zeidner"
           ]
         },
         {
-          "role": "Collaborators",
+          "role": "Art Directors",
           "names": [
-            "[FILLER: name]"
+            "Calvin Scott",
+            "Abby Johnson"
+          ]
+        },
+        {
+          "role": "Gaffer",
+          "names": [
+            "Ally Wright"
+          ]
+        },
+        {
+          "role": "1st AC",
+          "names": [
+            "Maya Kendall"
+          ]
+        },
+        {
+          "role": "Grips",
+          "names": [
+            "Richie Owens",
+            "Drew"
+          ]
+        },
+        {
+          "role": "Behind the scenes",
+          "names": [
+            "Pearl Mckonkle"
           ]
         }
       ],
@@ -726,6 +810,10 @@
       "tileLayout": {
         "rotate": 8,
         "raise": 15
+      },
+      "creditLinks": {
+        "Isaac Leonard": "https://www.isaac-leonard.com/project.html?project=the-atlantic",
+        "Miriam Zeidner": "https://miriamzeidner.xyz/3/"
       }
     },
     {

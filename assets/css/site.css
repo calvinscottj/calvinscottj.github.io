@@ -27,6 +27,11 @@
 
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --display: "Helvetica Neue", Helvetica, Arial, var(--sans);
+  /* Calvin's own display face, used on the work pages */
+  --display-alt: "Audio Nugget", var(--display);
+  /* sampled from the logo: the outline on "Art Director", and its orange */
+  --logo-ink: #2a1b22;
+  --logo-orange: #d06020;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -71,6 +76,20 @@ p { margin: 0 0 0.9em; }
 .skip:focus { left: 0.5rem; top: 0.5rem; }
 
 /* -------------------------------------------------------------- header */
+
+/* ------------------------------------------------------------- the face */
+/*
+ * Audio Nugget, by UkiyoMoji Fonts — the face Calvin set his logo in.
+ * Display only: it has no em dash and no accented letters, so it never
+ * goes on body copy, credits or anything that might carry a name.
+ */
+@font-face {
+  font-family: "Audio Nugget";
+  src: url("../fonts/AudioNugget.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* The masthead: logo left at full size, nav right, and the blue rule
    running from the logo to the right edge underneath the nav. */
@@ -117,21 +136,69 @@ p { margin: 0 0 0.9em; }
   margin: 0;
   padding: 0;
 }
+/*
+ * The nav wears the same treatment as "Art Director" in the logo: white
+ * letters, a heavy dark outline, a slant, and the outline dropped behind
+ * and to the right as a shadow. paint-order keeps the stroke outside the
+ * letterform; without it the stroke straddles the edge, which still reads.
+ */
 .site-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 0.1rem;
   text-decoration: none;
-  font-family: var(--display);
+  font-family: var(--display-alt);
   font-weight: 800;
-  font-size: clamp(1rem, 1.4vw, 1.28rem);
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  font-size: clamp(1.02rem, 1.45vw, 1.34rem);
+  letter-spacing: 0.01em;
+  color: #fff;
+  -webkit-text-stroke: 2.5px var(--logo-ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 3px 0 var(--logo-ink);
+  transform: skewX(-7deg);
+  transform-origin: 50% 100%;
   border-bottom: 3px solid transparent;
+  transition: color 130ms ease-out, transform 130ms ease-out;
 }
-.site-nav a:hover { border-bottom-color: var(--blue-hi); }
-.site-nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--logo-orange); transform: skewX(-7deg) translateY(-1px); }
+.site-nav a[aria-current="page"] { color: var(--logo-orange); }
+
+/*
+ * The work pages are set in Calvin's own face. Headings only — it has no
+ * em dash and no accented letters, so body copy and the credits (which
+ * carry people's names) stay in the text face.
+ */
+.page-project .line,
+.page-project .kicker,
+.page-project .hd-section,
+.page-project .hd-small,
+.page-project .next-brand,
+.page-work .line,
+.page-work .wi-group,
+.page-work .wi-brand {
+  font-family: var(--display-alt);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+/* the face is wide and round, so the big line wants a little less size
+   and a touch more room between the lines than Helvetica did */
+.page-project .line,
+.page-work .line {
+  font-size: clamp(1.55rem, 4.4vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+.page-project .hd-section,
+.page-project .hd-small { letter-spacing: 0.08em; }
+.page-work .wi-brand { font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.42rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a { transition: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { transform: skewX(-7deg); }
+}
 
 /* the two-tone rule from the mockup */
 .rule {
@@ -399,6 +466,53 @@ main { display: block; }
   .character { order: 2; }
   .character .ph { max-width: 280px; margin: 0 auto; }
 }
+
+/* a collaborator's name, linked to their own portfolio */
+.credit-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+.credit-link:hover, .credit-link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------- play: script links */
+.play-note { max-width: 62ch; color: var(--ink-2); margin: 0 0 1.25rem; }
+.pl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  max-width: 640px;
+}
+.pl-cell { border-bottom: 1px solid var(--rule); }
+.pl-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.85rem 0;
+  text-decoration: none;
+}
+.pl-label {
+  font-family: var(--display-alt);
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+}
+.pl-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  flex: 0 0 auto;
+}
+.pl-link:hover .pl-label, .pl-link:focus-visible .pl-label { color: var(--accent); }
+.play-out { margin: 1.5rem 0 0; }
 
 /* ------------------------------------------- looping clip, in a module */
 .loop { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
