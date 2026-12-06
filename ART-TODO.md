@@ -22,11 +22,10 @@ This file is rewritten every build, so it is always current.
 - [ ] `assets/img/tubi/bts-1.webp` &mdash; 1200&times;800
 - [ ] `assets/img/tubi/bts-2.webp` &mdash; 1200&times;800
 
-## The Atlantic  /work/atlantic/
+## UberEats  /work/ubereats/
 
-- [ ] `assets/img/atlantic/frame-1.webp` &mdash; 1920&times;1080
-- [ ] `assets/img/atlantic/frame-2.webp` &mdash; 1920&times;1080
-- [ ] `assets/img/atlantic/bts-1.webp` &mdash; 1200&times;800
+- [ ] `assets/img/ubereats/board-1.webp` &mdash; 1200&times;675
+- [ ] `assets/img/ubereats/board-2.webp` &mdash; 1200&times;675
 
 ## McDonald's  /work/mcdonalds/
 
@@ -40,10 +39,11 @@ This file is rewritten every build, so it is always current.
 - [ ] `assets/img/catgpt/mockup-1.webp` &mdash; 1400&times;1400
 - [ ] `assets/img/catgpt/mockup-2.webp` &mdash; 1400&times;1400
 
-## UberEats  /work/ubereats/
+## The Atlantic  /work/atlantic/
 
-- [ ] `assets/img/ubereats/board-1.webp` &mdash; 1200&times;675
-- [ ] `assets/img/ubereats/board-2.webp` &mdash; 1200&times;675
+- [ ] `assets/img/atlantic/frame-1.webp` &mdash; 1920&times;1080
+- [ ] `assets/img/atlantic/frame-2.webp` &mdash; 1920&times;1080
+- [ ] `assets/img/atlantic/bts-1.webp` &mdash; 1200&times;800
 
 ## About page  /about/
 
@@ -72,14 +72,6 @@ YouTube link after `v=`, or the number on a Vimeo link — and set
 - [ ] Tubi social 2 &mdash; 9:16
 - [ ] Tubi social 3 &mdash; 9:16
 
-## The Atlantic  /work/atlantic/
-
-- [ ] The Atlantic TV spot &mdash; 16:9
-
-## CatGPT  /work/catgpt/
-
-- [ ] CatGPT case study &mdash; 16:9
-
 ## UberEats  /work/ubereats/
 
 - [ ] UberEats animatic &mdash; 16:9
@@ -89,3 +81,11 @@ YouTube link after `v=`, or the number on a Vimeo link — and set
 - [ ] Brick social 1 &mdash; 9:16
 - [ ] Brick social 2 &mdash; 9:16
 - [ ] Brick social 3 &mdash; 9:16
+
+## CatGPT  /work/catgpt/
+
+- [ ] CatGPT case study &mdash; 16:9
+
+## The Atlantic  /work/atlantic/
+
+- [ ] The Atlantic TV spot &mdash; 16:9

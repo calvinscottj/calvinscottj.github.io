@@ -22,12 +22,16 @@
     },
     "nav": [
       {
-        "label": "Work",
+        "label": "Home",
         "href": "/"
       },
       {
         "label": "About",
         "href": "/about/"
+      },
+      {
+        "label": "More Work",
+        "href": "/work/"
       },
       {
         "label": "Play",
@@ -46,20 +50,20 @@
       "umd": {
         "label": "PSP UMD disc",
         "realHeightMm": 64,
-        "height": 258,
-        "width": 256
+        "height": 300,
+        "width": 298
       },
       "gb": {
         "label": "Game Boy cartridge",
         "realHeightMm": 65,
-        "height": 260,
-        "width": 230
+        "height": 302,
+        "width": 267
       },
       "gba": {
         "label": "Game Boy Advance cartridge",
         "realHeightMm": 35,
-        "height": 137,
-        "width": 240
+        "height": 159,
+        "width": 278
       }
     },
     "home": {
@@ -94,7 +98,7 @@
           }
         ]
       },
-      "_shelvesNote": "tilesPerStack is how many tiles sit on one shelf. 3 gives two shelves of three."
+      "_shelvesNote": "tilesPerStack is how many objects sit in one row. Each project's tileLayout sets its tilt in degrees and how far it lifts off the row."
     },
     "about": {
       "heading": "About",
@@ -155,7 +159,8 @@
         }
       ]
     },
-    "_objectsNote": "One shared scale: 4 px per mm of the real object, so the three formats stay true to each other. Nudge all three heights by the same ratio to resize the whole shelf."
+    "_objectsNote": "One shared scale: about 4.6 px per mm of the real object, so the three formats stay true to each other. Nudge all three heights by the same ratio to resize every object at once.",
+    "workIndexLede": "[FILLER: one line introducing the full list of work.]"
   },
   "projects": [
     {
@@ -298,16 +303,21 @@
           "alt": "[ALT] Tubi behind the scenes 2",
           "caption": "[FILLER: caption]"
         }
-      ]
+      ],
+      "tileLayout": {
+        "rotate": -7,
+        "raise": 0
+      }
     },
     {
-      "slug": "atlantic",
-      "brand": "The Atlantic",
+      "slug": "ubereats",
+      "brand": "UberEats",
       "format": "TV commercial",
-      "line": "The Room",
-      "object": "umd",
+      "line": "Bring Food Home",
+      "object": "gba",
+      "wip": "Animatic, work in progress",
       "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
-      "shareImage": "assets/img/atlantic/og-atlantic.png",
+      "shareImage": "assets/img/ubereats/og-ubereats.png",
       "credits": [
         {
           "role": "Art Director",
@@ -331,53 +341,51 @@
       "modules": [
         {
           "type": "video",
-          "heading": "TV spot",
+          "heading": "Animatic",
+          "note": "Work in progress — the finished spot will replace this.",
           "provider": "youtube",
           "id": "",
-          "label": "The Atlantic TV spot",
-          "title": "The Room",
+          "label": "UberEats animatic",
+          "title": "Bring Food Home (animatic)",
           "aspect": "16:9",
           "poster": {
-            "src": "assets/img/atlantic/spot-poster.webp",
+            "src": "assets/img/ubereats/animatic-poster.webp",
             "width": 1600,
             "height": 900,
-            "alt": "[ALT] The Atlantic spot still"
+            "alt": "[ALT] UberEats animatic still"
           }
         },
         {
-          "type": "stills",
-          "heading": "Frames",
-          "layout": "full-bleed",
+          "type": "process",
+          "heading": "Boards",
+          "summary": "Storyboard frames",
+          "body": "[FILLER: one line on the boards.]",
           "items": [
             {
-              "src": "assets/img/atlantic/frame-1.webp",
-              "width": 1920,
-              "height": 1080,
-              "alt": "[ALT] The Atlantic frame 1"
+              "src": "assets/img/ubereats/board-1.webp",
+              "width": 1200,
+              "height": 675,
+              "alt": "[ALT] UberEats board 1"
             },
             {
-              "src": "assets/img/atlantic/frame-2.webp",
-              "width": 1920,
-              "height": 1080,
-              "alt": "[ALT] The Atlantic frame 2"
+              "src": "assets/img/ubereats/board-2.webp",
+              "width": 1200,
+              "height": 675,
+              "alt": "[ALT] UberEats board 2"
             }
           ]
         }
       ],
       "deeper": [
         "[FILLER: the brief and the problem, in three or four short lines.]",
-        "[FILLER: the insight, and why this idea answers it.]"
+        "[FILLER: where the animatic is headed.]"
       ],
       "deck": null,
-      "bts": [
-        {
-          "src": "assets/img/atlantic/bts-1.webp",
-          "width": 1200,
-          "height": 800,
-          "alt": "[ALT] The Atlantic behind the scenes 1",
-          "caption": "[FILLER: caption]"
-        }
-      ]
+      "bts": [],
+      "tileLayout": {
+        "rotate": -4,
+        "raise": 67
+      }
     },
     {
       "slug": "mcdonalds",
@@ -455,153 +463,11 @@
         "[FILLER: the insight, and why this idea answers it.]"
       ],
       "deck": null,
-      "bts": []
-    },
-    {
-      "slug": "catgpt",
-      "brand": "CatGPT",
-      "format": "Experiential",
-      "line": "Intentional Learning Brought it Back",
-      "object": "gb",
-      "description": "[FILLER: one or two sentences — what the experience was and who met it.]",
-      "shareImage": "assets/img/catgpt/og-catgpt.png",
-      "credits": [
-        {
-          "role": "Art Director",
-          "names": [
-            "Calvin Scott"
-          ]
-        },
-        {
-          "role": "Copywriter",
-          "names": [
-            "[FILLER: name]"
-          ]
-        },
-        {
-          "role": "Collaborators",
-          "names": [
-            "[FILLER: name]"
-          ]
-        }
-      ],
-      "modules": [
-        {
-          "type": "video",
-          "heading": "Case study",
-          "provider": "youtube",
-          "id": "",
-          "label": "CatGPT case study",
-          "title": "Intentional Learning Brought it Back",
-          "aspect": "16:9",
-          "poster": {
-            "src": "assets/img/catgpt/case-poster.webp",
-            "width": 1600,
-            "height": 900,
-            "alt": "[ALT] CatGPT case study still"
-          }
-        },
-        {
-          "type": "mockup",
-          "heading": "The object",
-          "items": [
-            {
-              "src": "assets/img/catgpt/mockup-1.webp",
-              "width": 1400,
-              "height": 1400,
-              "alt": "[ALT] CatGPT device mockup",
-              "caption": "[FILLER: caption]"
-            },
-            {
-              "src": "assets/img/catgpt/mockup-2.webp",
-              "width": 1400,
-              "height": 1400,
-              "alt": "[ALT] CatGPT device mockup 2",
-              "caption": "[FILLER: caption]"
-            }
-          ]
-        }
-      ],
-      "deeper": [
-        "[FILLER: the brief and the problem, in three or four short lines.]",
-        "[FILLER: the insight, and why this idea answers it.]"
-      ],
-      "deck": null,
-      "bts": []
-    },
-    {
-      "slug": "ubereats",
-      "brand": "UberEats",
-      "format": "TV commercial",
-      "line": "Bring Food Home",
-      "object": "gba",
-      "wip": "Animatic, work in progress",
-      "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
-      "shareImage": "assets/img/ubereats/og-ubereats.png",
-      "credits": [
-        {
-          "role": "Art Director",
-          "names": [
-            "Calvin Scott"
-          ]
-        },
-        {
-          "role": "Copywriter",
-          "names": [
-            "[FILLER: name]"
-          ]
-        },
-        {
-          "role": "Collaborators",
-          "names": [
-            "[FILLER: name]"
-          ]
-        }
-      ],
-      "modules": [
-        {
-          "type": "video",
-          "heading": "Animatic",
-          "note": "Work in progress — the finished spot will replace this.",
-          "provider": "youtube",
-          "id": "",
-          "label": "UberEats animatic",
-          "title": "Bring Food Home (animatic)",
-          "aspect": "16:9",
-          "poster": {
-            "src": "assets/img/ubereats/animatic-poster.webp",
-            "width": 1600,
-            "height": 900,
-            "alt": "[ALT] UberEats animatic still"
-          }
-        },
-        {
-          "type": "process",
-          "heading": "Boards",
-          "summary": "Storyboard frames",
-          "body": "[FILLER: one line on the boards.]",
-          "items": [
-            {
-              "src": "assets/img/ubereats/board-1.webp",
-              "width": 1200,
-              "height": 675,
-              "alt": "[ALT] UberEats board 1"
-            },
-            {
-              "src": "assets/img/ubereats/board-2.webp",
-              "width": 1200,
-              "height": 675,
-              "alt": "[ALT] UberEats board 2"
-            }
-          ]
-        }
-      ],
-      "deeper": [
-        "[FILLER: the brief and the problem, in three or four short lines.]",
-        "[FILLER: where the animatic is headed.]"
-      ],
-      "deck": null,
-      "bts": []
+      "bts": [],
+      "tileLayout": {
+        "rotate": 6,
+        "raise": 0
+      }
     },
     {
       "slug": "brick",
@@ -683,7 +549,170 @@
         "[FILLER: the insight, and why this idea answers it.]"
       ],
       "deck": null,
-      "bts": []
+      "bts": [],
+      "tileLayout": {
+        "rotate": -4,
+        "raise": 50
+      }
+    },
+    {
+      "slug": "catgpt",
+      "brand": "CatGPT",
+      "format": "Experiential",
+      "line": "Intentional Learning Brought it Back",
+      "object": "gb",
+      "description": "[FILLER: one or two sentences — what the experience was and who met it.]",
+      "shareImage": "assets/img/catgpt/og-catgpt.png",
+      "credits": [
+        {
+          "role": "Art Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "[FILLER: name]"
+          ]
+        },
+        {
+          "role": "Collaborators",
+          "names": [
+            "[FILLER: name]"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "Case study",
+          "provider": "youtube",
+          "id": "",
+          "label": "CatGPT case study",
+          "title": "Intentional Learning Brought it Back",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/catgpt/case-poster.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "[ALT] CatGPT case study still"
+          }
+        },
+        {
+          "type": "mockup",
+          "heading": "The object",
+          "items": [
+            {
+              "src": "assets/img/catgpt/mockup-1.webp",
+              "width": 1400,
+              "height": 1400,
+              "alt": "[ALT] CatGPT device mockup",
+              "caption": "[FILLER: caption]"
+            },
+            {
+              "src": "assets/img/catgpt/mockup-2.webp",
+              "width": 1400,
+              "height": 1400,
+              "alt": "[ALT] CatGPT device mockup 2",
+              "caption": "[FILLER: caption]"
+            }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]"
+      ],
+      "deck": null,
+      "bts": [],
+      "tileLayout": {
+        "rotate": -6,
+        "raise": 0
+      }
+    },
+    {
+      "slug": "atlantic",
+      "brand": "The Atlantic",
+      "format": "TV commercial",
+      "line": "The Room",
+      "object": "umd",
+      "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
+      "shareImage": "assets/img/atlantic/og-atlantic.png",
+      "credits": [
+        {
+          "role": "Art Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "[FILLER: name]"
+          ]
+        },
+        {
+          "role": "Collaborators",
+          "names": [
+            "[FILLER: name]"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "TV spot",
+          "provider": "youtube",
+          "id": "",
+          "label": "The Atlantic TV spot",
+          "title": "The Room",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/atlantic/spot-poster.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "[ALT] The Atlantic spot still"
+          }
+        },
+        {
+          "type": "stills",
+          "heading": "Frames",
+          "layout": "full-bleed",
+          "items": [
+            {
+              "src": "assets/img/atlantic/frame-1.webp",
+              "width": 1920,
+              "height": 1080,
+              "alt": "[ALT] The Atlantic frame 1"
+            },
+            {
+              "src": "assets/img/atlantic/frame-2.webp",
+              "width": 1920,
+              "height": 1080,
+              "alt": "[ALT] The Atlantic frame 2"
+            }
+          ]
+        }
+      ],
+      "deeper": [
+        "[FILLER: the brief and the problem, in three or four short lines.]",
+        "[FILLER: the insight, and why this idea answers it.]"
+      ],
+      "deck": null,
+      "bts": [
+        {
+          "src": "assets/img/atlantic/bts-1.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "[ALT] The Atlantic behind the scenes 1",
+          "caption": "[FILLER: caption]"
+        }
+      ],
+      "tileLayout": {
+        "rotate": 8,
+        "raise": 15
+      }
     }
   ],
   "upcoming": [

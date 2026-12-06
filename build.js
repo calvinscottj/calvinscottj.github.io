@@ -29,6 +29,24 @@ function write(p, body) {
 
 const exists = (p) => (p ? existsSync(ROOT + p.replace(/^\/+/, '')) : false);
 
+/*
+ * Content hash for the stylesheet and the script, appended to their URLs so
+ * a browser picks up a change the moment it is deployed instead of serving
+ * yesterday's cached copy. Same bytes in, same hash out, so a rebuild with
+ * no edits still produces identical HTML.
+ */
+const VER = {};
+function assetVersion(p) {
+  if (VER[p]) return VER[p];
+  let hash = 0x811c9dc5;
+  const bytes = readFileSync(ROOT + p);
+  for (let i = 0; i < bytes.length; i++) {
+    hash ^= bytes[i];
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return (VER[p] = hash.toString(36));
+}
+
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -137,6 +155,7 @@ function head(site, page, T) {
     OG_IMAGE_ALT: esc(page.shareImageAlt || site.shareImageAlt || title),
     SITE_NAME: esc(site.name),
     BASE: esc(page.base),
+    CSSV: assetVersion('assets/css/site.css'),
     THEME: esc(site.themeColor || '#f4f1ea'),
   });
 }
@@ -203,6 +222,12 @@ function tileSrc(slug) {
 function tile(site, prj, page) {
   const obj = site.objects[prj.object] || {};
   const h = obj.height || 150;
+  const lay = prj.tileLayout || {};
+  const vars = [
+    `--art-h:${h}px`,
+    `--rot:${lay.rotate || 0}deg`,
+    `--raise:${lay.raise || 0}px`,
+  ].join(';');
   /* The tile art is decorative: the link's own text says "Tubi, 360
      campaign", so repeating it in alt text would double-announce it. */
   const spec = prj.tile || {
@@ -211,17 +236,21 @@ function tile(site, prj, page) {
     height: obj.height || 200,
     alt: '',
   };
+  /*
+   * No visible label: the object art carries the brand. The name and the
+   * format stay in the markup so the link still announces as
+   * "Tubi, 360 campaign" to a screen reader and reads well in search.
+   */
   const flag = prj.wip ? `<span class="tile-flag">${esc(prj.wip)}</span>` : '';
-  return `<li class="tile-cell">
+  return `<li class="tile-cell" style="${vars}">
   <a class="tile" href="${esc(page.base + 'work/' + prj.slug + '/')}">
-    <span class="tile-art" style="--art-h:${h}px">
+    <span class="tile-art">
       ${art(spec, { base: page.base, lazy: false, heightPx: h, className: 'tile-img' })}
     </span>
-    <span class="tile-label">
-      <span class="vh">${esc(prj.brand)}</span>
-      <span class="tile-format">${esc(prj.format)}</span>
-      ${flag}
-    </span>
+    <span class="vh">${esc(prj.brand)} &mdash; ${esc(prj.format)}${
+      prj.wip ? ` (${esc(prj.wip)})` : ''
+    }</span>
+    ${flag}
   </a>
 </li>`;
 }
@@ -266,7 +295,7 @@ function renderHome(site, projects, T) {
     base: '',
     navHref: '/',
     bodyClass: 'page-home',
-    scripts: `  <script type="module" src="assets/js/main.mjs"></script>`,
+    scripts: `  <script type="module" src="assets/js/main.mjs?v=${assetVersion('assets/js/main.mjs')}"></script>`,
   };
 
   const listed = projects.filter((x) => x.listed !== false);
@@ -287,34 +316,17 @@ function renderHome(site, projects, T) {
   </div>`
     : '';
 
-  const heroContact = contactBits(site, 'contact-link');
 
   /*
-   * Calvin's logo already says his name and his title, so on the home page
-   * it IS the h1. The words stay in the markup for screen readers and
-   * search engines, just not on screen.
+   * The logo in the header is the whole masthead now, so the home page has
+   * no separate hero. The h1 stays for screen readers and search engines.
    */
-  const logo = site.logoSlot && site.logoSlot.image;
-  const h1 = logo
-    ? `<h1 class="wordmark wordmark--art">${art(
-        { ...logo, alt: '' },
-        { base: '', lazy: false, className: 'hero-logo' }
-      )}<span class="vh">${esc(site.name)} &mdash; ${esc(site.role)}</span></h1>`
-    : `<h1 class="wordmark">${esc(site.name)}</h1>`;
+  const h1 = `<h1 class="vh">${esc(site.name)} &mdash; ${esc(site.role)}</h1>`;
 
   const main = `<main id="main">
-<section class="hero">
-  <div class="hero-type">
-    ${h1}
-    <p class="tagline">${esc(site.tagline)}</p>
-  </div>
-  <p class="contact">
-    ${heroContact.join('\n    <span class="sep" aria-hidden="true">/</span>\n    ')}
-  </p>
-</section>
-
+${h1}
 <section class="stage${ch.image ? ` stage--character-${esc(ch.position || 'right')}` : ' stage--wide'}" aria-labelledby="work-h">
-  <h2 class="hd-small" id="work-h">Selected work</h2>
+  <h2 class="vh" id="work-h">Selected work</h2>
   <div class="stage-inner">
     <ul class="shelf" style="--cols:${per}">
   ${tilesHtml}
@@ -528,7 +540,7 @@ function renderProject(site, projects, i, T) {
     bodyClass: 'page-project',
     ogType: 'article',
     shareImage: prj.shareImage || site.shareImage,
-    scripts: `  <script type="module" src="../../assets/js/main.mjs"></script>`,
+    scripts: `  <script type="module" src="../../assets/js/main.mjs?v=${assetVersion('assets/js/main.mjs')}"></script>`,
   };
 
   const credits = (prj.credits || [])
@@ -644,10 +656,61 @@ function renderSimple(site, cfg, T) {
     base: cfg.base,
     navHref: cfg.navHref,
     bodyClass: cfg.bodyClass,
-    scripts: cfg.base === null ? '' : `  <script type="module" src="${cfg.base}assets/js/main.mjs"></script>`,
+    scripts: cfg.base === null ? '' : `  <script type="module" src="${cfg.base}assets/js/main.mjs?v=${assetVersion('assets/js/main.mjs')}"></script>`,
   };
   p.main = cfg.main(p);
   return write(cfg.out, page(site, p, T));
+}
+
+/*
+ * /work/ — the "More Work" page: every project in one list, including any
+ * marked "listed": false, which are kept off the home page.
+ */
+function renderWorkIndex(site, projects, T) {
+  where = 'More Work  /work/';
+  const p = {
+    title: `Work — ${site.name}, ${site.role}`,
+    description: site.description,
+    path: 'work/',
+    base: '../',
+    navHref: '/work/',
+    bodyClass: 'page-work',
+    scripts: `  <script type="module" src="../assets/js/main.mjs?v=${assetVersion('assets/js/main.mjs')}"></script>`,
+  };
+
+  const rows = projects
+    .map(
+      (prj) => `<li class="wi-cell">
+      <a class="wi-link" href="${esc(prj.slug)}/">
+        <span class="wi-art">${art(
+          { src: tileSrc(prj.slug), width: 200, height: 200, alt: '' },
+          { base: p.base, className: 'wi-img' }
+        )}</span>
+        <span class="wi-text">
+          <span class="wi-brand">${esc(prj.brand)}</span>
+          <span class="wi-format">${esc(prj.format)}${
+            prj.wip ? ` &middot; ${esc(prj.wip)}` : ''
+          }</span>
+          <span class="wi-line">${esc(prj.line)}</span>
+        </span>
+      </a>
+    </li>`
+    )
+    .join('\n    ');
+
+  p.main = `<main id="main">
+<article class="workindex">
+  <header class="about-top">
+    <h1 class="line">Work</h1>
+    <p class="summary">${esc(site.workIndexLede || '')}</p>
+  </header>
+  <ul class="wi-list">
+    ${rows}
+  </ul>
+</article>
+</main>`;
+
+  return write('work/index.html', page(site, p, T));
 }
 
 function renderAbout(site, T) {
@@ -784,6 +847,7 @@ function main() {
   const written = [];
   written.push(renderHome(site, projects, T));
   projects.forEach((_, i) => written.push(renderProject(site, projects, i, T)));
+  written.push(renderWorkIndex(site, projects, T));
   written.push(renderAbout(site, T));
   written.push(renderPlay(site, T));
   written.push(render404(site, T));
