@@ -97,15 +97,35 @@ scale (2.6 px per mm of the real object). Nudge a number, rebuild, look.
 ### Where the character sits
 `site.home.characterSlot.position` — `"right"` (now) or `"below"`.
 
+### Why the home page is always one screen
+The objects are not sized in pixels. Each one is stored as a fraction of the
+tallest object (`--art-r`), and the stylesheet works out one row height from
+the space actually left over once the masthead and the footer have taken
+theirs. So the masthead can grow, the footer can gain a line, and the objects
+simply get smaller together — the footer stays on screen and the three
+formats keep their true relative scale. Nothing here needs re-tuning by hand.
+
+On a phone the six objects run down one column and the page scrolls, which is
+normal for a phone.
+
 ### Adding a project
 Copy any entry in `"projects"`, change `slug`, `brand`, `format`, `line`,
 `object`, `description` and `modules`, rebuild. A new folder
 `work/<slug>/` appears and a seventh tile joins the grid — the stacks grow
-on their own, no layout work needed. The seven in `"upcoming"` are parked:
-move one into `"projects"` when it's ready.
+on their own, no layout work needed.
 
-Set `"listed": false` on a project to keep its page live but hide its tile
-from the home grid — useful for sending one link to one recruiter.
+Set `"listed": false` on a project to keep it off the home page. It still
+gets its own page and still shows up under **Breadth of work** in More Work,
+which is where the older campaigns and films live. An unlisted project needs
+a `"cover"` image instead of an `"object"`:
+
+```json
+"cover": { "src": "assets/img/covers/merlin.webp", "width": 640,
+           "height": 360, "alt": "Merlin — Advertisement" }
+```
+
+The heading over that second group is `site.workIndexMoreHeading`. A project
+with no `"line"` yet just shows its name — nothing breaks.
 
 ### Work modules
 `"modules"` is the work section of a project page, rendered in order. Each
@@ -124,6 +144,20 @@ spot, three socials and three prints as three labelled groups.
 
 For a video, fill in `"id"` — the part of the link after `v=` on YouTube, or
 the number on Vimeo — and set `"provider"` to `"youtube"` or `"vimeo"`.
+
+An **unlisted Vimeo** video also needs its privacy hash, or the link answers
+404. In `https://vimeo.com/1251954027/0bb493fd75` the number is the `id` and
+the second part is the `hash`:
+
+```json
+{ "type": "video", "provider": "vimeo",
+  "id": "1251954027", "hash": "0bb493fd75", "aspect": "16:9" }
+```
+
+Every video has a `"poster"` — the frame behind the play button. The ones
+there now were taken from the videos themselves, so they are the thumbnail
+YouTube or Vimeo already shows. Swap in a frame you'd rather have whenever
+you like; it's just an image path.
 
 ### The pitch deck
 A project's `"deck"` is `null`, and the whole section stays off the page.

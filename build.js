@@ -223,10 +223,20 @@ function tile(site, prj, page) {
   const obj = site.objects[prj.object] || {};
   const h = obj.height || 150;
   const lay = prj.tileLayout || {};
+  /*
+   * Every object is sized as a fraction of the tallest one, so one row
+   * height drives the whole field and the three formats keep their true
+   * proportions at any viewport. The stylesheet picks the row height from
+   * the space left over once the masthead and the footer have theirs.
+   */
+  const maxH = Math.max(
+    ...Object.values(site.objects).map((o) => o.height || 150)
+  );
   const vars = [
     `--art-h:${h}px`,
+    `--art-r:${(h / maxH).toFixed(4)}`,
     `--rot:${lay.rotate || 0}deg`,
-    `--raise:${lay.raise || 0}px`,
+    `--raise-r:${((lay.raise || 0) / maxH).toFixed(4)}`,
   ].join(';');
   /* The tile art is decorative: the link's own text says "Tubi, 360
      campaign", so repeating it in alt text would double-announce it. */
@@ -253,37 +263,6 @@ function tile(site, prj, page) {
     ${flag}
   </a>
 </li>`;
-}
-
-function loopStrip(site, page) {
-  const strip = (site.home && site.home.loopStrip) || {};
-  if (!strip.enabled || !(strip.items || []).length) return '';
-  const items = strip.items
-    .map((it) => {
-      if (it.video) {
-        const poster = it.poster && exists(it.poster.src)
-          ? ` poster="${esc(page.base + it.poster.src)}"`
-          : '';
-        if (!exists(it.video))
-          return `<li class="loop-cell">${art(
-            it.poster || { src: it.video, width: 320, height: 180, alt: '[ALT] loop' },
-            { base: page.base }
-          )}</li>`;
-        return `<li class="loop-cell"><video class="loop" src="${esc(
-          page.base + it.video
-        )}"${poster} width="${it.width || 320}" height="${it.height || 180}" muted loop playsinline preload="none" aria-label="${esc(
-          it.alt || '[ALT] looping clip'
-        )}"></video></li>`;
-      }
-      return `<li class="loop-cell">${art(it, { base: page.base })}</li>`;
-    })
-    .join('\n    ');
-  return `<section class="loops" aria-labelledby="loops-h">
-  <h2 class="hd-small" id="loops-h">${esc(strip.heading || 'Odds and ends')}</h2>
-  <ul class="loop-row">
-    ${items}
-  </ul>
-</section>`;
 }
 
 function renderHome(site, projects, T) {
@@ -335,7 +314,6 @@ ${h1}
   </div>
 </section>
 
-${loopStrip(site, p)}
 </main>`;
 
   p.main = main;
@@ -344,14 +322,20 @@ ${loopStrip(site, p)}
 
 /* --------------------------------------------------------- work modules */
 
+/*
+ * An unlisted Vimeo video needs its privacy hash on both the watch page and
+ * the player, or the link answers 404. It goes in the module as "hash".
+ */
 function watchUrl(m) {
-  if (m.provider === 'vimeo') return `https://vimeo.com/${m.id}`;
+  if (m.provider === 'vimeo')
+    return `https://vimeo.com/${m.id}${m.hash ? '/' + m.hash : ''}`;
   return `https://www.youtube.com/watch?v=${m.id}`;
 }
 
 function embedUrl(m) {
   const q = 'autoplay=1&rel=0';
-  if (m.provider === 'vimeo') return `https://player.vimeo.com/video/${m.id}?${q}`;
+  if (m.provider === 'vimeo')
+    return `https://player.vimeo.com/video/${m.id}?${m.hash ? `h=${m.hash}&` : ''}${q}`;
   return `https://www.youtube-nocookie.com/embed/${m.id}?${q}`;
 }
 
@@ -532,7 +516,7 @@ function renderProject(site, projects, i, T) {
   const prj = projects[i];
   where = `${prj.brand}  /work/${prj.slug}/`;
   const p = {
-    title: `${prj.brand} — ${prj.line} | ${site.name}, ${site.role}`,
+    title: `${prj.brand}${prj.line ? ' — ' + prj.line : ''} | ${site.name}, ${site.role}`,
     description: prj.description,
     path: `work/${prj.slug}/`,
     base: '../../',
@@ -619,7 +603,7 @@ function renderProject(site, projects, i, T) {
       <span class="format">${esc(prj.format)}</span>
       ${prj.wip ? `<span class="tile-flag tile-flag--page">${esc(prj.wip)}</span>` : ''}
     </p>
-    <h1 class="line">${esc(prj.line)}</h1>
+    <h1 class="line">${esc(prj.line || prj.brand)}</h1>
     <p class="summary">${esc(prj.description)}</p>
     <dl class="credits">
     ${credits}
@@ -678,25 +662,32 @@ function renderWorkIndex(site, projects, T) {
     scripts: `  <script type="module" src="../assets/js/main.mjs?v=${assetVersion('assets/js/main.mjs')}"></script>`,
   };
 
-  const rows = projects
-    .map(
-      (prj) => `<li class="wi-cell">
+  const row = (prj) => `<li class="wi-cell">
       <a class="wi-link" href="${esc(prj.slug)}/">
-        <span class="wi-art">${art(
-          { src: tileSrc(prj.slug), width: 200, height: 200, alt: '' },
-          { base: p.base, className: 'wi-img' }
-        )}</span>
+        <span class="wi-art${prj.cover ? ' wi-art--cover' : ''}">${
+          prj.cover
+            ? art(prj.cover, { base: p.base, className: 'wi-img wi-img--cover' })
+            : art({ src: tileSrc(prj.slug), width: 200, height: 200, alt: '' }, { base: p.base, className: 'wi-img' })
+        }</span>
         <span class="wi-text">
           <span class="wi-brand">${esc(prj.brand)}</span>
           <span class="wi-format">${esc(prj.format)}${
             prj.wip ? ` &middot; ${esc(prj.wip)}` : ''
           }</span>
-          <span class="wi-line">${esc(prj.line)}</span>
+          ${prj.line ? `<span class="wi-line">${esc(prj.line)}</span>` : ''}
         </span>
       </a>
-    </li>`
-    )
-    .join('\n    ');
+    </li>`;
+
+  /*
+   * The home page's six come first, then everything else under its own
+   * heading, so a long list still reads as two things rather than one.
+   */
+  const featured = projects.filter((x) => x.listed !== false);
+  const rest = projects.filter((x) => x.listed === false);
+  const list = (items) => `<ul class="wi-list">
+    ${items.map(row).join('\n    ')}
+  </ul>`;
 
   p.main = `<main id="main">
 <article class="workindex">
@@ -704,9 +695,13 @@ function renderWorkIndex(site, projects, T) {
     <h1 class="line">Work</h1>
     <p class="summary">${esc(site.workIndexLede || '')}</p>
   </header>
-  <ul class="wi-list">
-    ${rows}
-  </ul>
+  ${list(featured)}
+  ${
+    rest.length
+      ? `<h2 class="wi-group">${esc(site.workIndexMoreHeading || 'Breadth of work')}</h2>
+  ${list(rest)}`
+      : ''
+  }
 </article>
 </main>`;
 
@@ -839,7 +834,16 @@ function main() {
     if (!prj.slug) throw new Error('A project is missing "slug".');
     if (slugs.has(prj.slug)) throw new Error(`Duplicate slug: ${prj.slug}`);
     slugs.add(prj.slug);
-    if (!site.objects[prj.object]) {
+    /*
+     * Only a project on the home page needs an object: that is what the
+     * scatter is made of. A back-catalogue project shows a cover image in
+     * More Work instead, so it needs one of those rather than an object.
+     */
+    if (prj.listed === false) {
+      if (!prj.cover) {
+        throw new Error(`Project "${prj.slug}" is unlisted, so it needs a "cover" image for More Work.`);
+      }
+    } else if (!site.objects[prj.object]) {
       throw new Error(`Project "${prj.slug}" uses object "${prj.object}", which is not in site.objects.`);
     }
   }

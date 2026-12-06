@@ -1,5 +1,5 @@
 {
-  "_readme": "This is the only file Calvin edits. site = settings, projects = pages, upcoming = not built yet. Any image path that does not exist on disk renders as a labelled grey placeholder box. Any contact value in [square brackets] renders as an unlinked slot. Run: node build.js",
+  "_readme": "This is the only file Calvin edits. site = settings, projects = pages (set \"listed\": false to keep one off the home page and under Breadth of work in More Work instead — those need a \"cover\" image rather than an \"object\"). Any image path that does not exist on disk renders as a labelled grey placeholder box. Any contact value in [square brackets] renders as an unlinked slot. Run: node build.js",
   "site": {
     "siteUrl": "https://calvinscottj.github.io/",
     "name": "Calvin Scott",
@@ -68,36 +68,6 @@
     },
     "home": {
       "tilesPerStack": 3,
-      "loopStrip": {
-        "enabled": true,
-        "heading": "Odds and ends",
-        "items": [
-          {
-            "src": "assets/img/loops/loop-1.webp",
-            "width": 320,
-            "height": 180,
-            "alt": "[ALT] loop 1"
-          },
-          {
-            "src": "assets/img/loops/loop-2.webp",
-            "width": 320,
-            "height": 180,
-            "alt": "[ALT] loop 2"
-          },
-          {
-            "src": "assets/img/loops/loop-3.webp",
-            "width": 320,
-            "height": 180,
-            "alt": "[ALT] loop 3"
-          },
-          {
-            "src": "assets/img/loops/loop-4.webp",
-            "width": 320,
-            "height": 180,
-            "alt": "[ALT] loop 4"
-          }
-        ]
-      },
       "_shelvesNote": "tilesPerStack is how many objects sit in one row. Each project's tileLayout sets its tilt in degrees and how far it lifts off the row."
     },
     "about": {
@@ -160,7 +130,8 @@
       ]
     },
     "_objectsNote": "One shared scale: about 4.6 px per mm of the real object, so the three formats stay true to each other. Nudge all three heights by the same ratio to resize every object at once.",
-    "workIndexLede": "[FILLER: one line introducing the full list of work.]"
+    "workIndexLede": "[FILLER: one line introducing the full list of work.]",
+    "workIndexMoreHeading": "Breadth of work"
   },
   "projects": [
     {
@@ -169,26 +140,26 @@
       "format": "360 campaign",
       "line": "There is No Question",
       "object": "umd",
-      "description": "[FILLER: one or two sentences — the premise of the campaign, plainly.]",
-      "shareImage": "assets/img/tubi/og-tubi.png",
+      "description": "What if Shakespeare's famous soliloquy was inspired by a streaming service?",
+      "shareImage": "assets/img/tubi/spot-poster.webp",
       "credits": [
         {
           "role": "Art Director",
           "names": [
-            "Calvin Scott"
+            "Calvin Scott",
+            "Abby Johnson"
           ]
         },
         {
           "role": "Copywriter",
           "names": [
-            "[FILLER: name]"
+            "Miriam Zeidner"
           ]
         },
         {
-          "role": "Collaborators",
+          "role": "Director of Photography",
           "names": [
-            "[FILLER: name]",
-            "[FILLER: name]"
+            "Isaac Leonard"
           ]
         }
       ],
@@ -196,17 +167,18 @@
         {
           "type": "video",
           "heading": "TV spot",
-          "provider": "youtube",
-          "id": "",
+          "provider": "vimeo",
+          "id": "1251954027",
           "label": "Tubi TV spot",
           "title": "There is No Question",
           "aspect": "16:9",
           "poster": {
             "src": "assets/img/tubi/spot-poster.webp",
-            "width": 1600,
-            "height": 900,
-            "alt": "[ALT] Tubi TV spot still"
-          }
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Tubi spot still"
+          },
+          "hash": "0bb493fd75"
         },
         {
           "type": "video-group",
@@ -216,38 +188,38 @@
           "aspect": "9:16",
           "items": [
             {
-              "id": "",
+              "id": "PxWFEMOSVJI",
               "label": "Tubi social 1",
               "title": "There is No Question 1",
               "caption": "[FILLER: caption]",
               "poster": {
                 "src": "assets/img/tubi/social-1-poster.webp",
-                "width": 1080,
-                "height": 1920,
+                "width": 405,
+                "height": 720,
                 "alt": "[ALT] Tubi social 1 still"
               }
             },
             {
-              "id": "",
+              "id": "hYfu07OQQME",
               "label": "Tubi social 2",
               "title": "There is No Question 2",
               "caption": "[FILLER: caption]",
               "poster": {
                 "src": "assets/img/tubi/social-2-poster.webp",
-                "width": 1080,
-                "height": 1920,
+                "width": 405,
+                "height": 720,
                 "alt": "[ALT] Tubi social 2 still"
               }
             },
             {
-              "id": "",
+              "id": "h3yHFr3cSsU",
               "label": "Tubi social 3",
               "title": "There is No Question 3",
               "caption": "[FILLER: caption]",
               "poster": {
                 "src": "assets/img/tubi/social-3-poster.webp",
-                "width": 1080,
-                "height": 1920,
+                "width": 405,
+                "height": 720,
                 "alt": "[ALT] Tubi social 3 still"
               }
             }
@@ -261,21 +233,21 @@
             {
               "src": "assets/img/tubi/print-1.webp",
               "width": 1200,
-              "height": 1600,
+              "height": 1606,
               "alt": "[ALT] Tubi print 1",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/tubi/print-2.webp",
               "width": 1200,
-              "height": 1600,
+              "height": 1606,
               "alt": "[ALT] Tubi print 2",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/tubi/print-3.webp",
               "width": 1200,
-              "height": 1600,
+              "height": 1606,
               "alt": "[ALT] Tubi print 3",
               "caption": "[FILLER: caption]"
             }
@@ -292,16 +264,62 @@
         {
           "src": "assets/img/tubi/bts-1.webp",
           "width": 1200,
-          "height": 800,
-          "alt": "[ALT] Tubi behind the scenes 1",
-          "caption": "[FILLER: caption]"
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 1"
         },
         {
           "src": "assets/img/tubi/bts-2.webp",
           "width": 1200,
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 2"
+        },
+        {
+          "src": "assets/img/tubi/bts-3.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 3"
+        },
+        {
+          "src": "assets/img/tubi/bts-4.webp",
+          "width": 1200,
           "height": 800,
-          "alt": "[ALT] Tubi behind the scenes 2",
-          "caption": "[FILLER: caption]"
+          "alt": "[ALT] Tubi behind the scenes 4"
+        },
+        {
+          "src": "assets/img/tubi/bts-5.webp",
+          "width": 1200,
+          "height": 934,
+          "alt": "[ALT] Tubi behind the scenes 5"
+        },
+        {
+          "src": "assets/img/tubi/bts-6.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 6"
+        },
+        {
+          "src": "assets/img/tubi/bts-7.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 7"
+        },
+        {
+          "src": "assets/img/tubi/bts-8.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 8"
+        },
+        {
+          "src": "assets/img/tubi/bts-9.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "[ALT] Tubi behind the scenes 9"
+        },
+        {
+          "src": "assets/img/tubi/bts-10.webp",
+          "width": 1200,
+          "height": 1584,
+          "alt": "[ALT] Tubi behind the scenes 10"
         }
       ],
       "tileLayout": {
@@ -317,7 +335,7 @@
       "object": "gba",
       "wip": "Animatic, work in progress",
       "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
-      "shareImage": "assets/img/ubereats/og-ubereats.png",
+      "shareImage": "assets/img/ubereats/animatic-poster.webp",
       "credits": [
         {
           "role": "Art Director",
@@ -344,14 +362,14 @@
           "heading": "Animatic",
           "note": "Work in progress — the finished spot will replace this.",
           "provider": "youtube",
-          "id": "",
+          "id": "mIJ0C0FbYzU",
           "label": "UberEats animatic",
           "title": "Bring Food Home (animatic)",
           "aspect": "16:9",
           "poster": {
             "src": "assets/img/ubereats/animatic-poster.webp",
-            "width": 1600,
-            "height": 900,
+            "width": 1280,
+            "height": 720,
             "alt": "[ALT] UberEats animatic still"
           }
         },
@@ -394,7 +412,7 @@
       "line": "Share Lovin' Everywhere",
       "object": "gb",
       "description": "[FILLER: one or two sentences — the premise of the print campaign, plainly.]",
-      "shareImage": "assets/img/mcdonalds/og-mcdonalds.png",
+      "shareImage": "assets/img/mcdonalds/print-1.webp",
       "credits": [
         {
           "role": "Art Director",
@@ -423,22 +441,22 @@
           "items": [
             {
               "src": "assets/img/mcdonalds/print-1.webp",
-              "width": 1600,
-              "height": 2000,
+              "width": 1400,
+              "height": 2005,
               "alt": "[ALT] McDonald's print 1",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/mcdonalds/print-2.webp",
-              "width": 1600,
-              "height": 2000,
+              "width": 1400,
+              "height": 2005,
               "alt": "[ALT] McDonald's print 2",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/mcdonalds/print-3.webp",
-              "width": 1600,
-              "height": 2000,
+              "width": 1400,
+              "height": 2005,
               "alt": "[ALT] McDonald's print 3",
               "caption": "[FILLER: caption]"
             }
@@ -475,25 +493,20 @@
       "format": "Social ads",
       "line": "Back to Living",
       "object": "gba",
-      "description": "[FILLER: one or two sentences — the premise of the social campaign, plainly.]",
-      "shareImage": "assets/img/brick/og-brick.png",
+      "description": "We could all use a little help remembering how great the REAL world is.",
+      "shareImage": "assets/img/brick/social-1-poster.webp",
       "credits": [
         {
           "role": "Art Director",
           "names": [
-            "Calvin Scott"
+            "Calvin Scott",
+            "Abby Johnson"
           ]
         },
         {
           "role": "Copywriter",
           "names": [
-            "[FILLER: name]"
-          ]
-        },
-        {
-          "role": "Collaborators",
-          "names": [
-            "[FILLER: name]"
+            "Miriam Zeidner"
           ]
         }
       ],
@@ -506,38 +519,38 @@
           "aspect": "9:16",
           "items": [
             {
-              "id": "",
+              "id": "UZq7tw4GZ4k",
               "label": "Brick social 1",
               "title": "Back to Living 1",
               "caption": "[FILLER: caption]",
               "poster": {
                 "src": "assets/img/brick/social-1-poster.webp",
-                "width": 1080,
-                "height": 1920,
+                "width": 405,
+                "height": 720,
                 "alt": "[ALT] Brick social 1 still"
               }
             },
             {
-              "id": "",
+              "id": "4KdABADKDpg",
               "label": "Brick social 2",
               "title": "Back to Living 2",
               "caption": "[FILLER: caption]",
               "poster": {
                 "src": "assets/img/brick/social-2-poster.webp",
-                "width": 1080,
-                "height": 1920,
+                "width": 405,
+                "height": 720,
                 "alt": "[ALT] Brick social 2 still"
               }
             },
             {
-              "id": "",
+              "id": "DOGwfwtMdUs",
               "label": "Brick social 3",
               "title": "Back to Living 3",
               "caption": "[FILLER: caption]",
               "poster": {
                 "src": "assets/img/brick/social-3-poster.webp",
-                "width": 1080,
-                "height": 1920,
+                "width": 405,
+                "height": 720,
                 "alt": "[ALT] Brick social 3 still"
               }
             }
@@ -562,7 +575,7 @@
       "line": "Intentional Learning Brought it Back",
       "object": "gb",
       "description": "[FILLER: one or two sentences — what the experience was and who met it.]",
-      "shareImage": "assets/img/catgpt/og-catgpt.png",
+      "shareImage": "assets/img/catgpt/case-poster.webp",
       "credits": [
         {
           "role": "Art Director",
@@ -588,15 +601,15 @@
           "type": "video",
           "heading": "Case study",
           "provider": "youtube",
-          "id": "",
+          "id": "RQ1Ghiy7TYQ",
           "label": "CatGPT case study",
           "title": "Intentional Learning Brought it Back",
           "aspect": "16:9",
           "poster": {
             "src": "assets/img/catgpt/case-poster.webp",
-            "width": 1600,
-            "height": 900,
-            "alt": "[ALT] CatGPT case study still"
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] CatGPT case film still"
           }
         },
         {
@@ -638,7 +651,7 @@
       "line": "The Room",
       "object": "umd",
       "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
-      "shareImage": "assets/img/atlantic/og-atlantic.png",
+      "shareImage": "assets/img/atlantic/spot-poster.webp",
       "credits": [
         {
           "role": "Art Director",
@@ -663,17 +676,18 @@
         {
           "type": "video",
           "heading": "TV spot",
-          "provider": "youtube",
-          "id": "",
+          "provider": "vimeo",
+          "id": "1252099964",
           "label": "The Atlantic TV spot",
           "title": "The Room",
           "aspect": "16:9",
           "poster": {
             "src": "assets/img/atlantic/spot-poster.webp",
-            "width": 1600,
-            "height": 900,
+            "width": 1280,
+            "height": 675,
             "alt": "[ALT] The Atlantic spot still"
-          }
+          },
+          "hash": "7f03427f1d"
         },
         {
           "type": "stills",
@@ -713,50 +727,798 @@
         "rotate": 8,
         "raise": 15
       }
-    }
-  ],
-  "upcoming": [
-    {
-      "slug": "vicks",
-      "brand": "Vicks VapoRub",
-      "format": "Print",
-      "note": "3 prints"
     },
     {
-      "slug": "bar-s",
-      "brand": "Bar-S",
-      "format": "Experiential",
-      "note": ""
+      "slug": "bar-s-dog-tags",
+      "brand": "BAR-S",
+      "format": "Experiential campaign",
+      "line": "Quality is not the same as Price",
+      "listed": false,
+      "description": "As everything becomes more expensive, we are often expected to accept a new costly status quo. Gen Z refuses to stand for this, and has adopted thrift shopping as a way to stay stylish and cheap.",
+      "cover": {
+        "src": "assets/img/covers/bar-s-dog-tags.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "BAR-S — Experiential campaign"
+      },
+      "shareImage": "assets/img/covers/bar-s-dog-tags.webp",
+      "credits": [
+        {
+          "role": "Art Director",
+          "names": [
+            "Calvin Scott",
+            "Abby Johnson"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Braelin Carter"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "WJkVYDKjbAE",
+          "label": "BAR-S film",
+          "title": "Dog Tags",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/bar-s-dog-tags/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] BAR-S film still"
+          }
+        }
+      ],
+      "deeper": [
+        "To convince the world that BAR-S's cheap price tag does not equate to bad quality, we turn to the professionals of fashion forward frugality to teach us all a lesson."
+      ],
+      "deck": null,
+      "bts": []
     },
     {
-      "slug": "nordvpn",
-      "brand": "NordVPN",
-      "format": "Social ads",
-      "note": "carousel social ads"
+      "slug": "liquid-iv",
+      "brand": "Liquid IV",
+      "format": "Print campaign",
+      "line": "All sweaters deserve replenishment, not just athletes.",
+      "listed": false,
+      "description": "Electrolytes, hydration, and replenishment are all ideas marketed towards athletes. But in reality, finding a source for each of these three will improve any aspect of our lives.",
+      "cover": {
+        "src": "assets/img/covers/liquid-iv.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Liquid IV — Print campaign"
+      },
+      "shareImage": "assets/img/covers/liquid-iv.webp",
+      "credits": [
+        {
+          "role": "Art Director",
+          "names": [
+            "Calvin Scott",
+            "Neftalí Rodríguez"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Rachael Nufer"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "stills",
+          "heading": "Print",
+          "layout": "grid",
+          "items": [
+            {
+              "src": "assets/img/liquid-iv/print-1.webp",
+              "width": 1400,
+              "height": 934,
+              "alt": "Liquid IV print 1"
+            },
+            {
+              "src": "assets/img/liquid-iv/print-2.webp",
+              "width": 1400,
+              "height": 934,
+              "alt": "Liquid IV print 2"
+            },
+            {
+              "src": "assets/img/liquid-iv/print-3.webp",
+              "width": 1400,
+              "height": 934,
+              "alt": "Liquid IV print 3"
+            },
+            {
+              "src": "assets/img/liquid-iv/print-4.webp",
+              "width": 1400,
+              "height": 1055,
+              "alt": "Liquid IV print 4"
+            },
+            {
+              "src": "assets/img/liquid-iv/print-5.webp",
+              "width": 1400,
+              "height": 1040,
+              "alt": "Liquid IV print 5"
+            },
+            {
+              "src": "assets/img/liquid-iv/print-6.webp",
+              "width": 1400,
+              "height": 934,
+              "alt": "Liquid IV print 6"
+            }
+          ]
+        }
+      ],
+      "deeper": [
+        "With this print campaign we sought to show the world that anyone who works deserves to be at the top of their game. Because after all, any sweat is a good sweat."
+      ],
+      "deck": null,
+      "bts": []
     },
     {
-      "slug": "sound-isolation",
-      "brand": "[FILLER: brand]",
-      "format": "Print",
-      "note": "sound isolation medium ad"
+      "slug": "u-haul",
+      "brand": "U-Haul",
+      "format": "Print campaign",
+      "line": "We nest things to protect them.",
+      "listed": false,
+      "description": "If you care about something, you usually take every precaution you can to protect it. When it comes to moving your possessions, this love takes the form of material protective layers. From packing peanuts, to boxes, to moving trucks, U-Haul supplies everything you might need to successfully preserve your belongings.",
+      "cover": {
+        "src": "assets/img/covers/u-haul.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "U-Haul — Print campaign"
+      },
+      "shareImage": "assets/img/covers/u-haul.webp",
+      "credits": [
+        {
+          "role": "Art Director",
+          "names": [
+            "Calvin Scott",
+            "CC Brown"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Miriam Zeidner"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "stills",
+          "heading": "Print",
+          "layout": "grid",
+          "items": [
+            {
+              "src": "assets/img/u-haul/print-1.webp",
+              "width": 1400,
+              "height": 1744,
+              "alt": "U-Haul print 1"
+            },
+            {
+              "src": "assets/img/u-haul/print-2.webp",
+              "width": 1400,
+              "height": 1744,
+              "alt": "U-Haul print 2"
+            },
+            {
+              "src": "assets/img/u-haul/print-3.webp",
+              "width": 1400,
+              "height": 1744,
+              "alt": "U-Haul print 3"
+            }
+          ]
+        }
+      ],
+      "deeper": [
+        "For this campaign, we wanted to draw a parallel between U-Haul's services and the love that using them represents. To do this we compare them to nesting dolls, a metaphor for family and protection."
+      ],
+      "deck": null,
+      "bts": []
     },
     {
-      "slug": "ai-agent",
-      "brand": "[FILLER: brand]",
-      "format": "Digital",
-      "note": "AI agent as an ad"
+      "slug": "verizon",
+      "brand": "Verizon",
+      "format": "TV spot",
+      "line": "In a world of corperate clauses and gotchas, one carrier stands for you against these injustices.",
+      "listed": false,
+      "description": "Every good deal seams to have a hidden set of fees. Companies want their pound of flesh, and will use lawyers, contracts, and trickery to get it from you.",
+      "cover": {
+        "src": "assets/img/covers/verizon.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Verizon — TV spot"
+      },
+      "shareImage": "assets/img/covers/verizon.webp",
+      "credits": [
+        {
+          "role": "Content Creator",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Madeline McCauley",
+            "Adam Cheney"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Maura Broadhead"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "PlF5YxFaVYY",
+          "label": "Verizon film",
+          "title": "Verizon",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/verizon/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Verizon film still"
+          }
+        }
+      ],
+      "deeper": [
+        "Against this current verizon fights for their customers, standing against the asterisk that marks hidden fees and rules. To communicate this, we compare them to a noir detective seeking to find the truth."
+      ],
+      "deck": null,
+      "bts": []
     },
     {
-      "slug": "st-judes",
-      "brand": "St. Jude's",
-      "format": "TV commercial",
-      "note": ""
+      "slug": "build-a-bear",
+      "brand": "Build-a-Bear",
+      "format": "TV spot",
+      "line": "Best friends are made in the moments we spend with them.",
+      "listed": false,
+      "description": "Stuffed animals represent far more than the animals they are based off of. They represent love from gift givers, moments they commemorate, and adventures they were a part of.",
+      "cover": {
+        "src": "assets/img/covers/build-a-bear.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Build-a-Bear — TV spot"
+      },
+      "shareImage": "assets/img/covers/build-a-bear.webp",
+      "credits": [
+        {
+          "role": "Content Creator",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Layla Young",
+            "Sarah Seaman"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Sarah Seaman"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "pC9KQZgk8OQ",
+          "label": "Build-a-Bear film",
+          "title": "Build-a-Bear",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/build-a-bear/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Build-a-Bear film still"
+          }
+        }
+      ],
+      "deeper": [
+        "Building a bear at Build-a-Bear workshop only heightens these meanings, by allowing the making process to heighten and become a part of the memories you are making."
+      ],
+      "deck": null,
+      "bts": []
     },
     {
-      "slug": "workday",
-      "brand": "Workday",
-      "format": "Social ads",
-      "note": ""
+      "slug": "bar-s-cheap",
+      "brand": "BAR-S",
+      "format": "Advertisement",
+      "line": "You Keep Us Cheap",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/bar-s-cheap.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "BAR-S — Advertisement"
+      },
+      "shareImage": "assets/img/covers/bar-s-cheap.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Abby Johnson"
+          ]
+        },
+        {
+          "role": "Director of Photography",
+          "names": [
+            "Isaac Leonard"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Miriam Zeidner",
+            "Asher Chino"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "Lvuso5PLOO8",
+          "label": "BAR-S film",
+          "title": "You Keep Us Cheap",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/bar-s-cheap/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] BAR-S film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "merlin",
+      "brand": "Merlin",
+      "format": "Advertisement",
+      "line": "Life's Learned Outside",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/merlin.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Merlin — Advertisement"
+      },
+      "shareImage": "assets/img/covers/merlin.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Abby Johnson",
+            "Layla Young",
+            "Grace Duke",
+            "Grace Arnett"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Paje Rasumussen",
+            "Miriam Zeidner"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "eM3Fb9AkHRE",
+          "label": "Merlin film",
+          "title": "Life's Learned Outside",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/merlin/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Merlin film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "best-buy",
+      "brand": "Best Buy",
+      "format": "Advertisement",
+      "line": "Geek Games",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/best-buy.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Best Buy — Advertisement"
+      },
+      "shareImage": "assets/img/covers/best-buy.webp",
+      "credits": [
+        {
+          "role": "Motion Graphics Designer",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Abby Johnson",
+            "Mike Dodds",
+            "Madison Grahm"
+          ]
+        },
+        {
+          "role": "Copywriter",
+          "names": [
+            "Miriam Zeidner"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "ByjpaQ64QF0",
+          "label": "Best Buy film",
+          "title": "Geek Games",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/best-buy/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Best Buy film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "liked",
+      "brand": "liked.",
+      "format": "Short film",
+      "line": "",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/liked.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "liked. — Short film"
+      },
+      "shareImage": "assets/img/covers/liked.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Abby Johnson"
+          ]
+        },
+        {
+          "role": "Director of Photography",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Editor",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Writer",
+          "names": [
+            "Calvin Scott",
+            "Keri Griggs",
+            "Tressa Wilson",
+            "Miriam Zeidner"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "aeq-N6JBGBw",
+          "label": "liked. film",
+          "title": "liked.",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/liked/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] liked. film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "negative",
+      "brand": "Negative",
+      "format": "Short film",
+      "line": "",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/negative.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Negative — Short film"
+      },
+      "shareImage": "assets/img/covers/negative.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Director of Photography",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Editor",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Writer",
+          "names": [
+            "Calvin Scott",
+            "Chris Cutri"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "294rdlAyjMo",
+          "label": "Negative film",
+          "title": "Negative",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/negative/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Negative film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "poker",
+      "brand": "Poker",
+      "format": "Short film",
+      "line": "",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/poker.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Poker — Short film"
+      },
+      "shareImage": "assets/img/covers/poker.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Director of Photography",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Editor",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Writer",
+          "names": [
+            "Calvin Scott"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "R5fzG7HR9RA",
+          "label": "Poker film",
+          "title": "Poker",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/poker/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Poker film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "aura",
+      "brand": "AURA",
+      "format": "Spec ad",
+      "line": "",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/aura.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "AURA — Spec ad"
+      },
+      "shareImage": "assets/img/covers/aura.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Art Director",
+          "names": [
+            "Skyler Chapman"
+          ]
+        },
+        {
+          "role": "Director of Photography",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Editor",
+          "names": [
+            "Calvin Scott"
+          ]
+        },
+        {
+          "role": "Writer",
+          "names": [
+            "Calvin Scott",
+            "Asher Chino"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "ndmC7ANJvGc",
+          "label": "AURA film",
+          "title": "AURA",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/aura/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] AURA film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
+    },
+    {
+      "slug": "reel",
+      "brand": "Calvin Scott",
+      "format": "Application video",
+      "line": "",
+      "listed": false,
+      "description": "[FILLER: one or two sentences — what this is and what you did.]",
+      "cover": {
+        "src": "assets/img/covers/reel.webp",
+        "width": 640,
+        "height": 360,
+        "alt": "Calvin Scott — Application video"
+      },
+      "shareImage": "assets/img/covers/reel.webp",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Calvin Scott"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "type": "video",
+          "heading": "The film",
+          "provider": "youtube",
+          "id": "lVRC8uoNDxQ",
+          "label": "Calvin Scott film",
+          "title": "Calvin Scott",
+          "aspect": "16:9",
+          "poster": {
+            "src": "assets/img/reel/spot-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "[ALT] Calvin Scott film still"
+          }
+        }
+      ],
+      "deeper": [],
+      "deck": null,
+      "bts": []
     }
   ]
 }

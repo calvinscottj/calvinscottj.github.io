@@ -248,7 +248,16 @@ main { display: block; }
   margin: 0 0 0.9rem;
 }
 
-.stage { padding: clamp(1.75rem, 5vw, 4rem) var(--pad) clamp(2rem, 5vw, 3.5rem); }
+.stage { padding: clamp(1rem, 2.5vw, 2rem) var(--pad); }
+
+/*
+ * The home page is one screen: masthead, the work, then the footer, with
+ * nothing below the fold on a normal desktop window. The main element
+ * takes whatever height is left and centres the field inside it.
+ */
+.page-home { display: flex; flex-direction: column; min-height: 100svh; }
+.page-home > main { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.page-home .stage { width: 100%; }
 
 .stage-inner {
   display: grid;
@@ -270,13 +279,14 @@ main { display: block; }
 /* One shared scale for every object at every width, so the three formats
    stay true to each other instead of each shrinking by its own amount. */
 .shelf {
-  --shelf-scale: 1;
+  /* The tallest object is 1; everything else is a fraction of this. */
+  --row-h: clamp(120px, 44vw, 302px);
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  row-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: clamp(1rem, 2.5vw, 2.25rem);
   column-gap: clamp(1rem, 3vw, 2.5rem);
   max-width: 1240px;
   margin-inline: auto;
@@ -284,11 +294,27 @@ main { display: block; }
 
 @media (min-width: 620px) {
   .shelf { grid-template-columns: repeat(var(--cols, 3), 1fr); }
+
+  /*
+   * The stage takes whatever height is left once the masthead and the
+   * footer have theirs, and becomes a size container. That makes 100cqh
+   * the exact space the objects have to live in, so the row height is
+   * measured rather than guessed: nothing here has to be re-tuned when
+   * the masthead or the footer changes size.
+   */
+  .page-home > main { min-height: 0; }
+  .page-home .stage {
+    flex: 1 1 0;
+    min-height: 0;
+    container-type: size;
+    display: grid;
+    align-content: center;
+  }
+  /* two rows and the gap between them, never scaled past the art's own size */
+  .page-home .shelf {
+    --row-h: min(302px, 34vw, calc((100cqh - clamp(1rem, 2.5vw, 2.25rem)) / 2));
+  }
 }
-@media (min-width: 620px) and (max-width: 679px)  { .shelf { --shelf-scale: 0.62; } }
-@media (min-width: 680px) and (max-width: 779px)  { .shelf { --shelf-scale: 0.70; } }
-@media (min-width: 780px) and (max-width: 879px)  { .shelf { --shelf-scale: 0.78; } }
-@media (min-width: 880px) and (max-width: 999px)  { .shelf { --shelf-scale: 0.86; } }
 
 .tile-cell {
   display: flex;
@@ -296,7 +322,7 @@ main { display: block; }
   justify-content: center;
   min-width: 0;
   /* each object lifts off the row by its own amount, per the mockup */
-  padding-bottom: calc(var(--raise, 0px) * var(--shelf-scale, 1));
+  padding-bottom: calc(var(--raise-r, 0) * var(--row-h));
 }
 
 .tile {
@@ -317,7 +343,7 @@ main { display: block; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: calc(var(--art-h) * var(--shelf-scale, 1));
+  height: calc(var(--art-r, 1) * var(--row-h));
   max-width: 100%;
   transform: rotate(var(--rot, 0deg));
   transform-origin: 50% 85%;
@@ -374,17 +400,8 @@ main { display: block; }
   .character .ph { max-width: 280px; margin: 0 auto; }
 }
 
-/* --------------------------------------------------------- loop strip */
-
-.loops { padding: 0 var(--pad) clamp(2rem, 5vw, 3rem); border-top: 2px solid var(--rule); padding-top: 1.5rem; }
-.loop-row {
-  list-style: none; margin: 0; padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.75rem;
-}
-.loop-cell { margin: 0; }
-.loop-cell .ph, .loop { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+/* ------------------------------------------- looping clip, in a module */
+.loop { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
 
 /* ------------------------------------------------------- placeholders */
 
@@ -707,6 +724,29 @@ figcaption {
 .wi-img { max-height: 96px; max-width: 100%; width: auto; height: auto; }
 .wi-art .ph { height: 96px; width: auto; }
 
+/*
+ * A back-catalogue project shows a 16:9 cover frame rather than an object,
+ * so it fills the same box the objects stand in and the rows keep one rhythm.
+ */
+.wi-art--cover { width: 100%; }
+.wi-img--cover {
+  width: 100%;
+  height: 96px;
+  max-height: 96px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* the second group in More Work: everything that is not on the home page */
+.wi-group {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: clamp(2rem, 5vw, 3rem) 0 0.75rem;
+}
+
 .wi-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .wi-brand {
   font-family: var(--display);
@@ -731,7 +771,7 @@ figcaption {
 
 @media (max-width: 520px) {
   .wi-link { grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; }
-  .wi-art, .wi-img, .wi-art .ph { height: 68px; max-height: 68px; }
+  .wi-art, .wi-img, .wi-art .ph, .wi-img--cover { height: 68px; max-height: 68px; }
 }
 
 /* ------------------------------------------------- about / play / 404 */
