@@ -1,6 +1,6 @@
 # To do
 
-60 things left: 51 to write, 9 images to make.
+61 things left: 53 to write, 8 images to make.
 
 **None of this shows on the live site.** `site.hideUnfinished` is
 on, so an unwritten line renders as nothing and art that is not
@@ -97,6 +97,12 @@ Each line is a field in `data/projects.json`. Replace the whole
 - [ ] **McDonald's — modules[1].items[0].caption**  
       _caption_  
       `projects[2].modules[1].items[0].caption`
+- [ ] **McDonald's — modules[1].items[1].caption**  
+      _caption_  
+      `projects[2].modules[1].items[1].caption`
+- [ ] **McDonald's — modules[1].items[2].caption**  
+      _caption_  
+      `projects[2].modules[1].items[2].caption`
 - [ ] **McDonald's — deeper[0]**  
       _the brief and the problem, in three or four short lines._  
       `projects[2].deeper[0]`
@@ -184,10 +190,6 @@ Nothing else to change.
 
 - [ ] `assets/img/ubereats/board-1.webp` &mdash; 1200&times;675
 - [ ] `assets/img/ubereats/board-2.webp` &mdash; 1200&times;675
-
-### McDonald's  /work/mcdonalds/
-
-- [ ] `assets/img/mcdonalds/mockup-1.webp` &mdash; 1600&times;1067
 
 ### CatGPT  /work/catgpt/
 

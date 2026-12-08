@@ -494,23 +494,23 @@
           "items": [
             {
               "src": "assets/img/mcdonalds/print-1.webp",
-              "width": 1400,
-              "height": 2005,
-              "alt": "[ALT] McDonald's print 1",
+              "width": 1071,
+              "height": 1500,
+              "alt": "Park benches drawn on a McDonald's bag, with people of all ages sharing food along them",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/mcdonalds/print-2.webp",
-              "width": 1400,
-              "height": 2005,
-              "alt": "[ALT] McDonald's print 2",
+              "width": 1071,
+              "height": 1500,
+              "alt": "Party tables drawn on a McDonald's bag, with children in party hats sharing food along them",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/mcdonalds/print-3.webp",
-              "width": 1400,
-              "height": 2005,
-              "alt": "[ALT] McDonald's print 3",
+              "width": 1071,
+              "height": 1500,
+              "alt": "Beach towels drawn on a McDonald's bag, with sunbathers sharing food along them",
               "caption": "[FILLER: caption]"
             }
           ]
@@ -521,9 +521,23 @@
           "items": [
             {
               "src": "assets/img/mcdonalds/mockup-1.webp",
-              "width": 1600,
-              "height": 1067,
-              "alt": "[ALT] McDonald's print in situ",
+              "width": 1000,
+              "height": 1401,
+              "alt": "The benches print on a poster stand in a park",
+              "caption": "[FILLER: caption]"
+            },
+            {
+              "src": "assets/img/mcdonalds/mockup-2.webp",
+              "width": 1000,
+              "height": 1401,
+              "alt": "The tables print on a poster stand on a tree-lined street",
+              "caption": "[FILLER: caption]"
+            },
+            {
+              "src": "assets/img/mcdonalds/mockup-3.webp",
+              "width": 1000,
+              "height": 1401,
+              "alt": "The towels print on a poster stand on a beach promenade",
               "caption": "[FILLER: caption]"
             }
           ]
