@@ -310,68 +310,7 @@
         "[FILLER: how it ran across the three formats.]"
       ],
       "deck": null,
-      "bts": [
-        {
-          "src": "assets/img/tubi/bts-1.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 1"
-        },
-        {
-          "src": "assets/img/tubi/bts-2.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 2"
-        },
-        {
-          "src": "assets/img/tubi/bts-3.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 3"
-        },
-        {
-          "src": "assets/img/tubi/bts-4.webp",
-          "width": 1200,
-          "height": 800,
-          "alt": "[ALT] Tubi behind the scenes 4"
-        },
-        {
-          "src": "assets/img/tubi/bts-5.webp",
-          "width": 1200,
-          "height": 934,
-          "alt": "[ALT] Tubi behind the scenes 5"
-        },
-        {
-          "src": "assets/img/tubi/bts-6.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 6"
-        },
-        {
-          "src": "assets/img/tubi/bts-7.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 7"
-        },
-        {
-          "src": "assets/img/tubi/bts-8.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 8"
-        },
-        {
-          "src": "assets/img/tubi/bts-9.webp",
-          "width": 1200,
-          "height": 1600,
-          "alt": "[ALT] Tubi behind the scenes 9"
-        },
-        {
-          "src": "assets/img/tubi/bts-10.webp",
-          "width": 1200,
-          "height": 1584,
-          "alt": "[ALT] Tubi behind the scenes 10"
-        }
-      ],
+      "bts": [],
       "tileLayout": {
         "rotate": -7,
         "raise": 0

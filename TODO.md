@@ -1,6 +1,6 @@
 # To do
 
-53 things left: 45 to write, 8 images to make.
+54 things left: 45 to write, 9 images to make.
 
 **None of this shows on the live site.** `site.hideUnfinished` is
 on, so an unwritten line renders as nothing and art that is not
@@ -161,6 +161,10 @@ Each line is a field in `data/projects.json`. Replace the whole
 
 Save your file at the exact path shown, then run `node build.js`.
 Nothing else to change.
+
+### Home page  /
+
+- [ ] `assets/img/share/og-home.png` &mdash; 1200&times;630
 
 ### UberEats  /work/ubereats/
 

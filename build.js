@@ -215,6 +215,19 @@ function head(site, page, T) {
   const title = page.title;
   const desc = page.description || siteDesc(site) || '';
   const ogImg = page.shareImage || site.shareImage;
+  /* A share image is only ever a meta tag, so it never passes through art()
+   * and a missing one was invisible to the to-do list. Record it here. It is
+   * the picture Slack, iMessage and search results show for the page, so a
+   * broken path is worth knowing about even though nothing on the page moves. */
+  if (ogImg && !exists(ogImg)) {
+    missing.push({
+      src: ogImg,
+      width: 1200,
+      height: 630,
+      where,
+      alt: 'link preview, shown when the page is shared',
+    });
+  }
   return fill(T.head, {
     TITLE: esc(title),
     DESCRIPTION: esc(desc),
