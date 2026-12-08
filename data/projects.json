@@ -1,7 +1,7 @@
 {
   "_readme": "This is the only file Calvin edits. site = settings, projects = pages (set \"listed\": false to keep one off the home page and under Breadth of work in More Work instead — those need a \"cover\" image rather than an \"object\"). Any image path that does not exist on disk renders as a labelled grey placeholder box. Any contact value in [square brackets] renders as an unlinked slot. site.hideUnfinished keeps anything unfinished off the live site: a [FILLER: ...] line renders as nothing and art not on disk leaves no grey box. Set it to false to see the gaps while you work. TODO.md lists everything outstanding. Run: node build.js",
   "site": {
-    "siteUrl": "https://calvinscottj.github.io/",
+    "siteUrl": "https://calvinscott.work/",
     "hideUnfinished": true,
     "name": "Calvin Scott",
     "role": "Art Director",

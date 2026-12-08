@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * build.js — zero-dependency static site builder for calvinscottj.github.io
+ * build.js — zero-dependency static site builder for calvinscott.work
  *
  * Reads  : data/projects.json  +  templates/*.html
  * Writes : index.html, work/<slug>/index.html, about/index.html,

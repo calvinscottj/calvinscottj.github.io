@@ -1,9 +1,9 @@
-# calvinscottj.github.io
+# calvinscott.work
 
 Calvin Scott's portfolio. Static HTML, CSS and vanilla JavaScript — no
 frameworks, no npm packages, no subscription, nothing to renew.
 
-Live at **https://calvinscottj.github.io/**
+Live at **https://calvinscott.work/**
 (GitHub Pages, deploying from branch `main`, folder `/` (root)).
 
 ---
@@ -210,28 +210,28 @@ file, and call it in `main()`.
 
 ---
 
-## Moving to your own domain later
+## The domain
 
-Three steps, in this order:
+The site is served from **calvinscott.work**, set up in three steps that are
+now done:
 
-1. At your registrar, point the domain at GitHub Pages — four `A` records for
-   the apex (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`), or a
-   `CNAME` to `calvinscottj.github.io` for a `www.` subdomain.
-2. GitHub → this repo → **Settings → Pages → Custom domain**: type the
-   domain, save, then tick **Enforce HTTPS** once the certificate is issued.
-   GitHub commits a `CNAME` file to the repo — leave it there.
-3. In `data/projects.json`, change **one line**:
+1. At the registrar, the apex points at GitHub Pages with four `A` records
+   (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`), and `www.` is a
+   `CNAME` to `calvinscottj.github.io`.
+2. GitHub → this repo → **Settings → Pages → Custom domain** holds the domain,
+   with **Enforce HTTPS** ticked. GitHub's `CNAME` file sits in the repo root
+   and the build leaves it alone — don't delete it.
+3. `data/projects.json` carries the domain on one line:
 
    ```json
-   "siteUrl": "https://your-domain.com/",
+   "siteUrl": "https://calvinscott.work/",
    ```
 
-   Then `node build.js`, commit and push.
+Every link on the site is relative, so `siteUrl` is the only place the host
+appears. It feeds the canonical tag and the share-image URLs that make links
+preview properly. `calvinscottj.github.io` still answers and redirects here.
 
-Every link on the site is relative, so only `siteUrl` needs to change — it
-feeds the canonical tag and the share-image URLs that make links preview
-properly. The old `calvinscottj.github.io` address keeps redirecting to the
-new one.
+To move the site again, change that one line, run `node build.js`, and push.
 
 ---
 
