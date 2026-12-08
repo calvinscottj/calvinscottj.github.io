@@ -490,26 +490,25 @@
         {
           "type": "stills",
           "heading": "Three prints",
-          "layout": "full-bleed",
           "items": [
             {
               "src": "assets/img/mcdonalds/print-1.webp",
-              "width": 1071,
-              "height": 1500,
+              "width": 1000,
+              "height": 1401,
               "alt": "Park benches drawn on a McDonald's bag, with people of all ages sharing food along them",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/mcdonalds/print-2.webp",
-              "width": 1071,
-              "height": 1500,
+              "width": 1000,
+              "height": 1401,
               "alt": "Party tables drawn on a McDonald's bag, with children in party hats sharing food along them",
               "caption": "[FILLER: caption]"
             },
             {
               "src": "assets/img/mcdonalds/print-3.webp",
-              "width": 1071,
-              "height": 1500,
+              "width": 1000,
+              "height": 1401,
               "alt": "Beach towels drawn on a McDonald's bag, with sunbathers sharing food along them",
               "caption": "[FILLER: caption]"
             }

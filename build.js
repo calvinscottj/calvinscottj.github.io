@@ -125,6 +125,10 @@ function art(spec, opts = {}) {
  * Any contact value written in square brackets — "[EMAIL — Calvin to supply]"
  * — renders as a visible unlinked slot instead of a broken mailto/tel link.
  */
+/* exactly three pictures should share one row, not wrap to 2 + 1 */
+const threeUp = (m) =>
+  (m.items || []).filter(shown).length === 3 ? ' is-3up' : '';
+
 const isSlot = (v) => typeof v === 'string' && v.trim().startsWith('[');
 
 /*
@@ -512,19 +516,26 @@ function moduleHtml(m, prj, p, i) {
     }
 
     case 'stills': {
+      /* full-bleed stills run one per row; grid stills share the row, so the
+       * browser needs a different width hint for each. */
+      const stillSizes =
+        m.layout === 'full-bleed'
+          ? '(max-width: 800px) 100vw, 50vw'
+          : '(max-width: 620px) 100vw, 33vw';
       const items = (m.items || [])
         .filter(shown)
         .map(
           (it) => `<li class="still-cell">
       <figure>
-        ${art(it, { base: p.base, className: 'still-img', sizes: '(max-width: 800px) 100vw, 50vw' })}
+        ${art(it, { base: p.base, className: 'still-img', sizes: stillSizes })}
         ${(() => { const c = txt(it.caption, 'image caption'); return c ? `<figcaption>${esc(c)}</figcaption>` : ''; })()}
       </figure>
     </li>`
         )
         .join('\n    ');
       return wrap(
-        `<ul class="stills stills--${esc(m.layout || 'grid')}">
+        /* no srcset yet, but keep this honest so one can be added safely */
+        `<ul class="stills stills--${esc(m.layout || 'grid')}${threeUp(m)}">
     ${items}
   </ul>`,
         'stills'
@@ -543,7 +554,7 @@ function moduleHtml(m, prj, p, i) {
     </li>`
         )
         .join('\n    ');
-      return wrap(`<ul class="mockups">\n    ${items}\n  </ul>`, 'mockup');
+      return wrap(`<ul class="mockups${threeUp(m)}">\n    ${items}\n  </ul>`, 'mockup');
     }
 
     case 'loop': {

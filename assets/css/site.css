@@ -731,6 +731,12 @@ figcaption {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 .stills--full-bleed { grid-template-columns: 1fr; }
+/* a row of exactly three: stacked on a phone, one clean row once it fits,
+   never 2 + 1 with an orphan underneath */
+.stills.is-3up, .mockups.is-3up { grid-template-columns: 1fr; }
+@media (min-width: 700px) {
+  .stills.is-3up, .mockups.is-3up { grid-template-columns: repeat(3, 1fr); }
+}
 .stills figure, .mockups figure, .bts-grid figure, .play-grid figure { margin: 0; }
 .stills .ph, .mockups .ph, .bts-grid .ph, .play-grid .ph, .peek-grid .ph { width: 100%; }
 .peek-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
