@@ -158,7 +158,7 @@
       "format": "360 campaign",
       "line": "There is No Question",
       "object": "umd",
-      "description": "What if Shakespeare's famous soliloquy was inspired by a streaming service?",
+      "description": "When the world demands an arm and a leg to pay for entertainment, the free solution should feel like the obvious choice.",
       "shareImage": "assets/img/tubi/spot-poster.webp",
       "credits": [
         {
@@ -387,7 +387,7 @@
       "line": "Bring Food Home",
       "object": "gba",
       "wip": "Animatic, work in progress",
-      "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
+      "description": "To Uber Eats, nothing is more important than the mission to bring your food home.",
       "shareImage": "assets/img/ubereats/animatic-poster.webp",
       "credits": [
         {
@@ -399,13 +399,19 @@
         {
           "role": "Copywriter",
           "names": [
-            "[FILLER: name]"
+            "Rachael Nufer"
           ]
         },
         {
-          "role": "Collaborators",
+          "role": "Director of Photography",
           "names": [
-            "[FILLER: name]"
+            "Isaac Leonard"
+          ]
+        },
+        {
+          "role": "Producer",
+          "names": [
+            "Tommy Van Dyke"
           ]
         }
       ],
@@ -415,7 +421,7 @@
           "heading": "Animatic",
           "note": "Work in progress — the finished spot will replace this.",
           "provider": "youtube",
-          "id": "mIJ0C0FbYzU",
+          "id": "E58zSHxKqEU",
           "label": "UberEats animatic",
           "title": "Bring Food Home (animatic)",
           "aspect": "16:9",
@@ -423,7 +429,7 @@
             "src": "assets/img/ubereats/animatic-poster.webp",
             "width": 1280,
             "height": 720,
-            "alt": "[ALT] UberEats animatic still"
+            "alt": "A still from the UberEats animatic: the delivery robot seen from behind"
           }
         },
         {
@@ -464,7 +470,7 @@
       "format": "Print",
       "line": "Share Lovin' Everywhere",
       "object": "gb",
-      "description": "[FILLER: one or two sentences — the premise of the print campaign, plainly.]",
+      "description": "With McDonald's to go, any event at any location can be made that much better.",
       "shareImage": "assets/img/mcdonalds/print-1.webp",
       "credits": [
         {
@@ -476,13 +482,13 @@
         {
           "role": "Copywriter",
           "names": [
-            "[FILLER: name]"
+            "Rachael Nufer"
           ]
         },
         {
-          "role": "Collaborators",
+          "role": "Illustrator",
           "names": [
-            "[FILLER: name]"
+            "Lydia"
           ]
         }
       ],
@@ -640,7 +646,7 @@
       "format": "Experiential",
       "line": "Intentional Learning Brought it Back",
       "object": "gb",
-      "description": "[FILLER: one or two sentences — what the experience was and who met it.]",
+      "description": "Quick curiosity killed the cat, but intentional learning brought it back.",
       "shareImage": "assets/img/catgpt/case-poster.webp",
       "credits": [
         {
@@ -716,7 +722,7 @@
       "format": "TV commercial",
       "line": "The Room",
       "object": "umd",
-      "description": "[FILLER: one or two sentences — the premise of the spot, plainly.]",
+      "description": "In a world where nobody agrees, we could all benefit from learning to see a bit more of the other side.",
       "shareImage": "assets/img/atlantic/spot-poster.webp",
       "credits": [
         {

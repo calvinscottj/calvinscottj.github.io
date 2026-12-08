@@ -1,6 +1,6 @@
 # To do
 
-61 things left: 53 to write, 8 images to make.
+53 things left: 45 to write, 8 images to make.
 
 **None of this shows on the live site.** `site.hideUnfinished` is
 on, so an unwritten line renders as nothing and art that is not
@@ -58,15 +58,6 @@ Each line is a field in `data/projects.json`. Replace the whole
 - [ ] **Tubi — deeper[2]**  
       _how it ran across the three formats._  
       `projects[0].deeper[2]`
-- [ ] **UberEats — description**  
-      _one or two sentences — the premise of the spot, plainly._  
-      `projects[1].description`
-- [ ] **UberEats — credits[1].names[0]**  
-      _name_  
-      `projects[1].credits[1].names[0]`
-- [ ] **UberEats — credits[2].names[0]**  
-      _name_  
-      `projects[1].credits[2].names[0]`
 - [ ] **UberEats — modules[1].body**  
       _one line on the boards._  
       `projects[1].modules[1].body`
@@ -76,15 +67,6 @@ Each line is a field in `data/projects.json`. Replace the whole
 - [ ] **UberEats — deeper[1]**  
       _where the animatic is headed._  
       `projects[1].deeper[1]`
-- [ ] **McDonald's — description**  
-      _one or two sentences — the premise of the print campaign, plainly._  
-      `projects[2].description`
-- [ ] **McDonald's — credits[1].names[0]**  
-      _name_  
-      `projects[2].credits[1].names[0]`
-- [ ] **McDonald's — credits[2].names[0]**  
-      _name_  
-      `projects[2].credits[2].names[0]`
 - [ ] **McDonald's — modules[0].items[0].caption**  
       _caption_  
       `projects[2].modules[0].items[0].caption`
@@ -127,9 +109,6 @@ Each line is a field in `data/projects.json`. Replace the whole
 - [ ] **Brick — deeper[1]**  
       _the insight, and why this idea answers it._  
       `projects[3].deeper[1]`
-- [ ] **CatGPT — description**  
-      _one or two sentences — what the experience was and who met it._  
-      `projects[4].description`
 - [ ] **CatGPT — modules[1].items[0].caption**  
       _caption_  
       `projects[4].modules[1].items[0].caption`
@@ -142,9 +121,6 @@ Each line is a field in `data/projects.json`. Replace the whole
 - [ ] **CatGPT — deeper[1]**  
       _the insight, and why this idea answers it._  
       `projects[4].deeper[1]`
-- [ ] **The Atlantic — description**  
-      _one or two sentences — the premise of the spot, plainly._  
-      `projects[5].description`
 - [ ] **The Atlantic — deeper[0]**  
       _the brief and the problem, in three or four short lines._  
       `projects[5].deeper[0]`
